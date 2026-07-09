@@ -1,0 +1,4 @@
+# CVs / resumes - keep personal PDFs out of the repo,
+# except the public CV the site links to
+*.pdf
+!Takunda_Jimmy_Chidanika_Resume.pdf

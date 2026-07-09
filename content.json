@@ -1,0 +1,235 @@
+{
+  "nav": {
+    "brand": "takunda.chidanika",
+    "links": [
+      { "label": "about", "href": "#about" },
+      { "label": "experience", "href": "#experience" },
+      { "label": "projects", "href": "#work" },
+      { "label": "services", "href": "#services" }
+    ],
+    "cta": { "label": "Let's talk →", "href": "#contact" }
+  },
+
+  "hero": {
+    "kicker": "software engineer · technical lead · project manager (PMP®)",
+    "title": "I build the systems<br>that businesses <em>actually</em><br><span class=\"mark\">run on.</span>",
+    "lede": "I'm Takunda Chidanika, a software engineer in Harare - for the last five years I've been building <b>the financial systems that banking, microfinance and insurance businesses run on.</b>",
+    "primaryCta": { "label": "Download CV", "href": "Takunda_Jimmy_Chidanika_Resume.pdf", "download": true },
+    "secondaryCta": { "label": "Start a project", "href": "#contact" },
+    "social": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/takunda-chidanika/" },
+      { "label": "GitHub", "href": "https://github.com/takunda-chidanika" }
+    ],
+    "image": {
+      "still": "assets/eye.jpg",
+      "webp": "assets/eye.webp",
+      "animated": "assets/eye-anim.webp",
+      "alt": "Cybernetic eye with a circuit-board iris, blinking",
+      "width": 1600,
+      "height": 1067
+    },
+    "badge": "Open to work",
+    "tag": "// Harare · UTC+2",
+    "trust": []
+  },
+
+  "stats": [
+    { "n": "5+", "l": "years across banking,<br>microfinance & insurance" },
+    { "n": "10k+", "l": "transactions / month<br>in production" },
+    { "n": "8+", "l": "enterprise solutions<br>built & shipped" },
+    { "n": "15+", "l": "subsidiaries on the<br>group data warehouse" }
+  ],
+
+  "orgs": {
+    "heading": "Systems in production at",
+    "names": ["Zimnat", "Untu Capital", "Google Play"]
+  },
+
+  "about": {
+    "label": "about",
+    "title": "Five years of building things that <em>aren't allowed to fail.</em>",
+    "paragraphs": [
+      "Software engineer and <strong>PMP®-certified project manager</strong> with 5+ years across banking, microfinance and insurance. I build the <strong>credit platforms, payroll-linked HR systems and API gateways</strong> businesses run on - and I own the delivery end to end."
+    ],
+    "values": [
+      { "n": "01", "h": "Engineer", "p": "Java and Spring Boot, mostly. Backends, integrations, databases - the parts users never see but always feel." },
+      { "n": "02", "h": "Technical Lead", "p": "I've carried delivery end to end, from requirements through deployment, and managed BPO development teams along the way." },
+      { "n": "03", "h": "Project Manager", "p": "PMP®-certified since 2025. Scope, schedule, risk and stakeholders - the discipline that turns good engineering into delivered projects." }
+    ]
+  },
+
+  "work": {
+    "label": "notable independent projects",
+    "title": "Things I've built that are <em>still running.</em>",
+    "items": [
+      {
+        "title": "Do Life Planner",
+        "desc": "A planning and productivity app built with Flutter, live on the Google Play Store with an active, growing user base. Built and maintained as a volunteer project.",
+        "tags": ["Volunteer", "Flutter", "Google Play"],
+        "metric": { "v": "Live", "l": "on Google<br>Play Store" }
+      },
+      {
+        "title": "School Management System",
+        "desc": "A school management platform I designed and built as a freelance project, live in production at 2 schools and serving 1,000+ students.",
+        "tags": ["Freelance", "SaaS", "EdTech"],
+        "metric": { "v": "1k+", "l": "students across<br>2 schools" }
+      },
+      {
+        "title": "Loan Management System",
+        "desc": "A fully developed and deployed end-to-end lending platform, built as a freelance project.",
+        "tags": ["Freelance", "Fintech", "Lending"],
+        "metric": { "v": "E2E", "l": "lending platform<br>deployed" }
+      }
+    ]
+  },
+
+  "services": {
+    "label": "services",
+    "title": "What I can <em>help you</em> with.",
+    "items": [
+      {
+        "icon": "<path d='m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z'/><path d='m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65'/><path d='m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65'/>",
+        "title": "Enterprise Architecture",
+        "desc": "System design for organisations with lots of moving parts. I help draw the boundaries, keep the contracts clean, and write decisions down so they survive staff turnover."
+      },
+      {
+        "icon": "<ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5v14a9 3 0 0 0 18 0V5'/><path d='M3 12a9 3 0 0 0 18 0'/>",
+        "title": "Backend Engineering",
+        "desc": "Production services in Java and Spring Boot, or PHP when it fits better. Built to be fast, reliable and honest about their data."
+      },
+      {
+        "icon": "<circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><line x1='8.59' x2='15.42' y1='13.51' y2='17.49'/><line x1='15.41' x2='8.59' y1='6.51' y2='10.49'/>",
+        "title": "API & System Integration",
+        "desc": "Getting legacy and modern systems talking to each other properly - core banking, payroll, mobile money and payment platforms, all through one front door."
+      },
+      {
+        "icon": "<path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/>",
+        "title": "Product & MVP Builds",
+        "desc": "For founders: getting from an idea to a working product you can put in front of customers, without over-building the first version."
+      },
+      {
+        "icon": "<path d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/><path d='M21 3v5h-5'/><path d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/><path d='M8 16H3v5'/>",
+        "title": "Digital Transformation",
+        "desc": "Replacing paper forms and manual processes with auditable digital workflows. The last time I did this, 98% of the paperwork disappeared."
+      },
+      {
+        "icon": "<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>",
+        "title": "Technical Leadership",
+        "desc": "Leading delivery across the full lifecycle, from estimation to deployment and support. This is where the PMP® earns its keep."
+      }
+    ]
+  },
+
+  "experience": {
+    "label": "experience",
+    "title": "Where I've <em>worked.</em>",
+    "items": [
+      {
+        "when": "Aug 2025 - <span class=\"now\">Present</span>",
+        "role": "Software Engineer (Lead Developer)",
+        "org": "Zimnat - TENNDAi (Innovation, AI & Data)",
+        "desc": "Lead developer in Zimnat's innovation, AI and data unit, driving digital transformation for group subsidiaries and external corporate clients. 8+ enterprise solutions shipped across recruitment, performance management and self-service - including a payroll-integrated HR and talent acquisition platform - plus the group API gateway and middleware, and a data warehouse spanning 15+ subsidiaries. I set up the team's CI/CD and code-review practices and manage our BPO development teams."
+      },
+      {
+        "when": "Feb 2022 - Jul 2025",
+        "role": "Software Engineer",
+        "org": "Untu Capital Limited - Harare",
+        "desc": "Three and a half years building the credit management system the lending business ran on - integrated with Musoni and processing 10,000+ transactions a month - plus the FCB, SMS, USSD and WhatsApp integrations, an SSB agent app that cut paperwork by 98%, and automated finance reporting that freed up 39.9% of back-office time."
+      },
+      {
+        "when": "Aug 2021 - Jan 2022",
+        "role": "Software Engineer Intern",
+        "org": "CICOSY Zimbabwe - Harare",
+        "desc": "My first job in the industry. I helped build an e-commerce platform in Django (Python) - backend APIs, testing and documentation - and learned how production systems actually behave."
+      }
+    ]
+  },
+
+  "skills": {
+    "label": "stack & credentials",
+    "title": "The stack I <em>reach for.</em>",
+    "rows": [
+      { "label": "Languages", "chips": ["Java", "Spring Boot", "Hibernate", "Angular", "TypeScript", "PHP"] },
+      { "label": "Data & DevOps", "chips": ["PostgreSQL", "MySQL", "AWS", "Docker", "Linux", "GitHub Actions"] },
+      { "label": "Architecture", "chips": ["System architecture", "API gateways", "Middleware", "Payments"] },
+      { "label": "Delivery", "chips": ["Agile delivery", "PMP project management", "Stakeholder engagement"] }
+    ],
+    "sidebar": {
+      "ring": "&lt;/&gt;",
+      "title": "Engineer by Delivery",
+      "meta": "Harare Institute of Technology",
+      "groups": [
+        {
+          "heading": "EDUCATION",
+          "items": [
+            { "title": "BTech (Hons) Software Engineering", "meta": "Harare Institute of Technology · 2019 - 2023" },
+            { "title": "MTech in Strategy and Innovation", "meta": "Harare Institute of Technology · 2026 - 2028", "note": "in progress" }
+          ]
+        },
+        {
+          "heading": "CERTIFICATION",
+          "items": [
+            { "title": "Project Management Professional (PMP®)", "meta": "Project Management Institute · June 2025" }
+          ]
+        }
+      ]
+    }
+  },
+
+  "contact": {
+    "kicker": "~/ let's-build-something-that-lasts",
+    "title": "Have a system worth <em>getting right?</em><br>Let's talk.",
+    "cta": { "label": "Email me", "href": "mailto:tjchidanika@gmail.com" },
+    "links": [
+      {
+        "icon": "<rect width='20' height='16' x='2' y='4' rx='2'/><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/>",
+        "label": "Email",
+        "value": "tjchidanika@gmail.com",
+        "href": "mailto:tjchidanika@gmail.com"
+      },
+      {
+        "icon": "<path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/>",
+        "label": "Phone",
+        "value": "+263 771 447 300",
+        "href": "tel:+263771447300"
+      },
+      {
+        "icon": "<path d='M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4'/><path d='M9 18c-4.51 2-5-2-7-2'/>",
+        "label": "GitHub",
+        "value": "takunda-chidanika",
+        "href": "https://github.com/takunda-chidanika"
+      },
+      {
+        "icon": "<path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.57A6 6 0 0 1 16 8z'/><rect width='4' height='12' x='2' y='9'/><circle cx='4' cy='4' r='2'/>",
+        "label": "LinkedIn",
+        "value": "in/takunda-chidanika",
+        "href": "https://www.linkedin.com/in/takunda-chidanika/"
+      },
+      {
+        "icon": "<path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='3'/>",
+        "label": "Based in",
+        "value": "Harare, Zimbabwe"
+      }
+    ]
+  },
+
+  "footer": {
+    "brand": "takunda.chidanika",
+    "blurb": "Software engineer in Harare, building the financial systems, API platforms and products that businesses depend on.",
+    "siteLinks": [
+      { "label": "About", "href": "#about" },
+      { "label": "Experience", "href": "#experience" },
+      { "label": "Projects", "href": "#work" },
+      { "label": "Services", "href": "#services" }
+    ],
+    "contactLinks": [
+      { "label": "Download CV", "href": "Takunda_Jimmy_Chidanika_Resume.pdf", "download": true },
+      { "label": "tjchidanika@gmail.com", "href": "mailto:tjchidanika@gmail.com" },
+      { "label": "+263 771 447 300", "href": "tel:+263771447300" },
+      { "label": "GitHub", "href": "https://github.com/takunda-chidanika", "external": true },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/takunda-chidanika/", "external": true }
+    ],
+    "copyright": "© 2026 Takunda Jimmy Chidanika",
+    "tagline": "Software Engineer · PMP®"
+  }
+}
