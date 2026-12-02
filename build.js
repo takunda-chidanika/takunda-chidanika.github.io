@@ -44,23 +44,18 @@ const sections = {
             <p class="lede reveal">${h.lede}</p>
             <div class="hero-actions reveal">
               <a class="btn btn-primary" href="${h.primaryCta.href}"${h.primaryCta.download ? ' download' : ''}>${h.primaryCta.label} <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn btn-on-dark-ghost" href="${h.secondaryCta.href}"${h.secondaryCta.download ? ' download' : ''}>${h.secondaryCta.label}</a>
-            </div>
+${h.secondaryCta ? `              <a class="btn btn-on-dark-ghost" href="${h.secondaryCta.href}"${h.secondaryCta.download ? ' download' : ''}>${h.secondaryCta.label}</a>\n` : ''}            </div>
             <div class="hero-social mono reveal">
 ${h.social.map(s => `              <a href="${s.href}" target="_blank" rel="noopener noreferrer">${s.label} <span class="ar" aria-hidden="true">↗</span></a>`).join('\n')}
             </div>
           </div>
           <div class="hero-visual reveal">
-            <div class="eye-frame">
-              <picture>
-                <source srcset="${h.image.webp}" type="image/webp" media="(prefers-reduced-motion: reduce)">
-                <source srcset="${h.image.animated}" type="image/webp">
-                <img src="${h.image.still}" alt="${h.image.alt}" width="${h.image.width}" height="${h.image.height}" fetchpriority="high">
-              </picture>
+            <div class="hero-3d">
               <span class="eye-corner tl"></span>
               <span class="eye-corner br"></span>
               <span class="eye-badge"><span class="lv"></span>${h.badge}</span>
-              <span class="eye-tag">${h.tag}</span>
+              <span class="eye-tag">${h.tag}</span>${h.hint ? `
+              <span class="hero-hint mono" aria-hidden="true">${h.hint}</span>` : ''}
             </div>
           </div>
         </div>${h.trust && h.trust.length ? `
@@ -70,18 +65,7 @@ ${h.trust.map(t => `          <span><span class="tick">✓</span> ${t}</span>`).
       </section>`;
   },
 
-  stats(d) {
-    return `      <div class="stats-in">
-${d.stats.map(s => `        <div class="stat reveal"><div class="n">${s.n}</div><div class="l mono">${s.l}</div></div>`).join('\n')}
-      </div>`;
-  },
 
-  orgs(d) {
-    return `  <div class="orgs reveal">
-    <span class="oh">${d.orgs.heading}</span>
-${d.orgs.names.map(n => `    <span>${n}</span>`).join('\n')}
-  </div>`;
-  },
 
   about(d) {
     const a = d.about;
@@ -91,79 +75,32 @@ ${d.orgs.names.map(n => `    <span>${n}</span>`).join('\n')}
     <div class="about-grid">
       <div class="about-body reveal">
 ${a.paragraphs.map(p => `        <p>${p}</p>`).join('\n')}
-      </div>
+      </div>${a.values && a.values.length ? `
       <aside class="value reveal">
 ${a.values.map(v => `        <div class="v"><div class="vh mono">${v.n}</div><h4>${v.h}</h4><p>${v.p}</p></div>`).join('\n')}
-      </aside>
+      </aside>` : ''}
     </div>
   </section>`;
   },
 
-  work(d) {
-    const w = d.work;
-    const card = (p, ix) => `          <article class="proj reveal">
-            <div class="pix mono">${String(ix).padStart(2, '0')}</div>
-            <div>
-              <h3>${p.title}</h3>
-              <p class="pdesc">${p.desc}</p>
-              <div class="tags">${p.tags.map(t => `<span class="tag-d">${t}</span>`).join('')}</div>
-            </div>
-            <div class="metric"><div class="mv">${p.metric.v}</div><div class="ml">${p.metric.l}</div></div>
-          </article>`;
-    const items = w.items.map((p, i) => card(p, i + 1)).join('\n\n');
-    let independent = '';
-    if (w.independent && w.independent.items.length) {
-      const ind = w.independent.items.map((p, i) => card(p, w.items.length + i + 1)).join('\n\n');
-      independent = `
 
-        <div class="sec-label mono reveal"><span class="ix">++</span> / ${w.independent.label}</div>
-        <div class="work-list">
-
-${ind}
-
-        </div>`;
-    }
-    return `      <section id="work">
-        <div class="sec-label mono"><span class="ix">01</span> / ${w.label}</div>
-        <h2 class="sec-title reveal" style="color:var(--on-dark)">${w.title}</h2>
-        <div class="work-list">
-
-${items}
-
-        </div>${independent}
-      </section>`;
-  },
-
-  services(d) {
-    const s = d.services;
-    const items = s.items.map((v, i) =>
-      `      <div class="svc reveal"><div class="si mono">[ ${String(i + 1).padStart(2, '0')} ]${svc(v.icon)}</div><h4>${v.title}</h4><p>${v.desc}</p></div>`
-    ).join('\n');
-    return `  <section id="services">
-    <div class="sec-label mono"><span class="ix">02</span> / ${s.label}</div>
-    <h2 class="sec-title reveal">${s.title}</h2>
-    <div class="svc-grid">
-${items}
-    </div>
-  </section>`;
-  },
 
   experience(d) {
     const e = d.experience;
-    const items = e.items.map(j => `      <div class="tl-item reveal">
+    const items = e.items.map(j => `      <li class="tl-item reveal">
         <div class="tl-when mono">${j.when}</div>
         <div>
           <div class="tl-role">${j.role}</div>
           <div class="tl-co mono">${j.org}</div>
           <p class="tl-desc">${j.desc}</p>
         </div>
-      </div>`).join('\n');
+      </li>`).join('\n');
     return `  <section id="experience">
     <div class="sec-label mono"><span class="ix">03</span> / ${e.label}</div>
     <h2 class="sec-title reveal">${e.title}</h2>
-    <div class="tl">
+    <ol class="tl">
 ${items}
-    </div>
+    </ol>
   </section>`;
   },
 
