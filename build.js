@@ -383,10 +383,11 @@ for (const p of data.projects.items) {
   console.log(`${page} generated.`);
 }
 
-// sitemap: home page plus every project page, dated today
+// sitemap: home page only, dated today. Project pages are noindex
+// (see project.template.html) while their content is still changing.
 const SITE = 'https://takundachidanika.com/';
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', ...data.projects.items.map(projectFile)];
+const urls = [''];
 fs.writeFileSync(path.join(root, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n') +
