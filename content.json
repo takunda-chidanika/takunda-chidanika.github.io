@@ -330,7 +330,11 @@
     ],
     "cardLink": "View project",
     "back": "All projects",
-    "ghost": "BUILD"
+    "ghost": "BUILD",
+    "copy": {
+      "label": "Copy link",
+      "done": "Link copied"
+    }
   },
   "menu": {
     "groups": [
@@ -352,7 +356,8 @@
             "desc": "The tools of my craft",
             "href": "#skills"
           }
-        ]
+        ],
+        "href": "#about"
       },
       {
         "title": "Work",
@@ -363,7 +368,8 @@
             "desc": "Every problem solved",
             "href": "#work"
           }
-        ]
+        ],
+        "href": "#work"
       },
       {
         "title": "Contact",
@@ -383,7 +389,8 @@
             "desc": "takunda-chidanika",
             "href": "https://github.com/takunda-chidanika"
           }
-        ]
+        ],
+        "href": "#contact"
       }
     ]
   }

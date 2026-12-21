@@ -336,3 +336,12 @@ footer .brand{color:#fff}
 .nf{padding:120px 0 140px}
 .nf h1{font-family:"Patrick Hand",var(--sans);font-weight:400;font-size:clamp(46px,6vw,84px);line-height:1.04}
 .nf p{font-size:18px;color:var(--on-dark-soft);margin:22px 0 36px;max-width:46ch}
+/* menu group titles are links */
+.mg a.mg-t{display:inline-block;padding:0;border:0;color:inherit}
+.mg a.mg-t:hover{padding-left:0;color:var(--accent)}
+/* copy link on project pages */
+.page-actions{margin-top:30px}
+.pill-on-dark{border-color:rgba(255,255,255,.55);color:#fff}
+.pill-on-dark:hover{background:#fff;color:var(--dark);border-color:#fff}
+.copy-link.copied{background:var(--accent);border-color:var(--accent);color:var(--dark)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

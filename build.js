@@ -23,7 +23,7 @@ const cico = icon =>
 let page = 'index.html';
 // (#top and #contact exist on every page, so they stay local)
 const everywhere = ['#top', '#contact'];
-const link = href => (href.startsWith('#') && page !== 'index.html' && !everywhere.includes(href)) ? './' + href : href;
+const link = href => (href.startsWith('#') && page !== 'index.html' && !everywhere.includes(href)) ? 'index.html' + href : href;
 
 const projectFile = p => `project-${p.slug}.html`;
 let current = null; // the project a details page is being built for
@@ -136,7 +136,7 @@ const sections = {
       ];
       return `      <div class="mg">
         <div class="mg-n">${String(i + 1).padStart(2, '0')}</div>
-        <div class="mg-t">${g.title}</div>
+        <a class="mg-t" href="${link(g.href)}">${g.title}</a>
         <ul>
 ${links.map(l => `          <li><a href="${link(l.href)}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="ml-t">${l.label}</span><span class="ml-d">${l.desc}</span></a></li>`).join('\n')}
         </ul>
@@ -265,10 +265,17 @@ ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
   projecthead(d) {
     const p = current;
     return `      <section class="page-head">
-        <a class="back-link mono" href="./#work"><span aria-hidden="true">←</span> ${d.projects.back}</a>
+        <a class="back-link mono" href="index.html#work"><span aria-hidden="true">←</span> ${d.projects.back}</a>
         <div class="kicker">${p.type}</div>
         <h1 class="reveal wt">${words(p.title)}</h1>
         <p class="lede reveal">${p.summary}</p>
+        <div class="page-actions reveal">
+          <button class="pill pill-on-dark copy-link" type="button" data-copy="https://takundachidanika.com/${projectFile(p)}" data-done="${d.projects.copy.done}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+            <span class="copy-t">${d.projects.copy.label}</span>
+          </button>
+          <span class="sr-only" role="status" aria-live="polite"></span>
+        </div>
       </section>`;
   },
 

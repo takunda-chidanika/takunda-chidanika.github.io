@@ -161,6 +161,25 @@
       cio.observe(card);
     }
 
+    // copy link buttons
+    qsa('[data-copy]').forEach(btn => {
+      const label = btn.querySelector('.copy-t'), idle = label.textContent, status = btn.parentElement.querySelector('[role=status]');
+      btn.addEventListener('click', async () => {
+        const url = btn.dataset.copy;
+        let ok = false;
+        try { await navigator.clipboard.writeText(url); ok = true; }
+        catch(e){
+          const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          try { ok = document.execCommand('copy'); } catch(e2){}
+          t.remove();
+        }
+        if(!ok) return;
+        btn.classList.add('copied'); label.textContent = btn.dataset.done; if(status) status.textContent = btn.dataset.done;
+        setTimeout(() => { btn.classList.remove('copied'); label.textContent = idle; if(status) status.textContent = ''; }, 2200);
+      });
+    });
+
     // full-screen menu
     const mbtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'), root = document.documentElement;
     if(mbtn && menu){
