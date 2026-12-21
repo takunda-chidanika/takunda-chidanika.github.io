@@ -1,7 +1,5 @@
-# CVs / resumes - keep personal PDFs out of the repo,
-# except the public CV the site links to
+# CVs / resumes - keep personal PDFs out of the repo
 *.pdf
-!Takunda_Jimmy_Chidanika_Resume.pdf
 
 # working notes, not part of the published site
 SEO.md
