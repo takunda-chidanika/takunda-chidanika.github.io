@@ -13,6 +13,10 @@
       {
         "label": "skills",
         "href": "#skills"
+      },
+      {
+        "label": "projects",
+        "href": "#work"
       }
     ],
     "cta": {
@@ -21,9 +25,9 @@
     }
   },
   "hero": {
-    "kicker": "software engineer · ai engineer · harare, zimbabwe",
-    "title": "Hi, I'm <em>Takunda.</em><br>I help businesses<br><span class=\"mark\">work better.</span>",
-    "lede": "I'm a software and AI engineer from Harare. I like to listen first, then build - turning slow, manual ways of working into simple, smart tools that people are glad to use.",
+    "kicker": "software & ai engineer · harare, zimbabwe",
+    "title": "Bring me a problem.<br>I'll build the system<br><span class=\"mark\">that solves it.</span>",
+    "lede": "Hi, I'm Takunda, a software engineer. Maybe it's an idea you keep returning to, a problem that refuses to go away, or something that has needed fixing for ages. Whatever it is, I'll design and build a smart, dependable system your whole organisation can run on.",
     "primaryCta": {
       "label": "Get in touch",
       "href": "#contact"
@@ -31,7 +35,7 @@
     "social": [
       {
         "label": "LinkedIn",
-        "href": "https://www.linkedin.com/in/takunda-chidanika/"
+        "href": "https://www.linkedin.com/in/takundachidanika/"
       },
       {
         "label": "GitHub",
@@ -47,10 +51,30 @@
     "label": "about",
     "title": "My <em>story.</em>",
     "paragraphs": [
-      "I'm Takunda Chidanika, a software engineer from Harare, Zimbabwe. I studied Software Engineering at the Harare Institute of Technology and have spent my career in banking, lending and insurance.",
-      "For me, software is a means to an end. The solutions I build are about <strong>business transformation</strong> - replacing manual, paper-based ways of working with digital ones, and making sure each solution <strong>delivers real value</strong> to the business and the people who use it.",
-      "I'm also an <strong>AI engineer</strong>. I've built AI-powered systems that help businesses work smarter, and I enjoy <strong>innovation</strong> - spotting where new technology can solve a real problem, testing ideas quickly and turning the ones that work into solutions people use.",
-      "Today I'm a software engineer at <strong>Zimnat</strong>, where I serve as the senior engineer leading our development team. Alongside that I'm studying for an <strong>MTech in Strategy and Innovation</strong>."
+      "I'm a software and AI engineer based in Harare, Zimbabwe. I trained at the Harare Institute of Technology, and most of my career has been in microfinance and insurance, designing and building the systems these businesses run on: lending platforms, an ERP for HR, payroll, procurement and claims, and the integrations that connect them to core banking, mobile money and payments.",
+      "Wherever I worked, I noticed the same pattern. Capable people were held back by clumsy tools. Everyone knew about the problem, but no one could find the time to deal with it. Good ideas came up in meetings and quietly died there. So that's the work I chose: finding what's stuck and building the thing that gets it moving again."
+    ],
+    "stepsHeading": "From a problem to a working system",
+    "steps": [
+      {
+        "h": "You bring it to me",
+        "p": "It could be a rough idea, a nagging problem or a bigger challenge. I keep asking questions until I really get what's behind it."
+      },
+      {
+        "h": "We decide what matters",
+        "p": "We agree on the first thing worth building and on what success should look like for the business."
+      },
+      {
+        "h": "I build it",
+        "p": "I design the system, write the code and get a working version into people's hands early. Then I grow it into a secure, reliable solution the whole organisation depends on."
+      },
+      {
+        "h": "I make it smarter",
+        "p": "Where it makes sense, AI takes on part of the thinking, which frees people up for the work that needs a person."
+      }
+    ],
+    "closing": [
+      "Right now that's my job at <strong>Zimnat</strong>, where I lead our development team. I've also gone back to school for an <strong>MTech in Strategy and Innovation</strong>, since I want to know the business as deeply as I know the code."
     ]
   },
   "experience": {
@@ -61,25 +85,25 @@
         "when": "Aug 2025 - <span class=\"now\">Present</span>",
         "role": "Software Engineer",
         "org": "Zimnat - TENNDAi (Innovation, AI & Data)",
-        "desc": "Senior engineer leading the development team in the group's innovation, AI and data unit - delivering solutions, including AI-powered systems, that drive digital transformation across the Zimnat group and its clients."
+        "desc": "I lead the development team in Zimnat's innovation, AI and data unit. We design, build and ship solutions for the group and its clients, some of them AI-powered, including an ERP for HR, payroll, procurement and claims, a central API gateway that links our systems to mobile money and payments, and a group-wide data warehouse."
       },
       {
         "when": "Feb 2022 - Jul 2025",
         "role": "Software Engineer",
         "org": "Untu Capital Limited - Harare",
-        "desc": "Delivered solutions that moved the lending business from paper and manual work to digital processes, making operations faster and easier for staff and clients."
+        "desc": "I helped a microfinance lender move from paper and spreadsheets to digital. I co-built its credit management system, which handles more than 10,000 transactions a month and connects to Musoni core banking, USSD, WhatsApp and SMS, plus an agent app for civil servant loans that cut paperwork by 98%."
       },
       {
         "when": "Aug 2021 - Jan 2022",
         "role": "Software Engineer Intern",
         "org": "CICOSY Zimbabwe - Harare",
-        "desc": "My first role in the industry, working in a team delivering software for clients."
+        "desc": "My first job in the industry. I worked in a team building an e-commerce platform with Django, and learned how real client projects run."
       },
       {
         "when": "2019 - 2023",
         "role": "BTech (Hons) Software Engineering",
         "org": "Harare Institute of Technology",
-        "desc": "Where it started - the degree that set me on this path."
+        "desc": "Where it all began: four years learning how to design and build software."
       }
     ]
   },
@@ -88,6 +112,15 @@
     "title": "What I <em>work with.</em>",
     "rows": [
       {
+        "label": "Leadership",
+        "chips": [
+          "Technical leadership",
+          "Project management (PMP)",
+          "Stakeholder engagement",
+          "Technology strategy"
+        ]
+      },
+      {
         "label": "Languages",
         "chips": [
           "Java",
@@ -95,7 +128,9 @@
           "Hibernate",
           "Angular",
           "TypeScript",
-          "PHP"
+          "Python",
+          "PHP",
+          "Flutter"
         ]
       },
       {
@@ -106,6 +141,7 @@
           "AWS",
           "Docker",
           "Linux",
+          "CI/CD",
           "GitHub Actions"
         ]
       },
@@ -123,18 +159,10 @@
         "label": "Architecture",
         "chips": [
           "System design",
+          "REST APIs",
           "API gateways",
           "Integration",
           "Data warehousing"
-        ]
-      },
-      {
-        "label": "Leadership",
-        "chips": [
-          "Technical leadership",
-          "Project management",
-          "Stakeholder engagement",
-          "Technology strategy"
         ]
       }
     ],
@@ -171,7 +199,7 @@
   },
   "contact": {
     "kicker": "~/ get-in-touch",
-    "title": "Let's <em>talk.</em>",
+    "title": "Got a problem worth solving? <em>Let's talk.</em>",
     "cta": {
       "label": "Email me",
       "href": "mailto:tjchidanika@gmail.com"
@@ -184,12 +212,6 @@
         "href": "mailto:tjchidanika@gmail.com"
       },
       {
-        "icon": "<path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/>",
-        "label": "Phone",
-        "value": "+263 771 447 300",
-        "href": "tel:+263771447300"
-      },
-      {
         "icon": "<path d='M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4'/><path d='M9 18c-4.51 2-5-2-7-2'/>",
         "label": "GitHub",
         "value": "takunda-chidanika",
@@ -198,8 +220,8 @@
       {
         "icon": "<path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.57A6 6 0 0 1 16 8z'/><rect width='4' height='12' x='2' y='9'/><circle cx='4' cy='4' r='2'/>",
         "label": "LinkedIn",
-        "value": "in/takunda-chidanika",
-        "href": "https://www.linkedin.com/in/takunda-chidanika/"
+        "value": "in/takundachidanika",
+        "href": "https://www.linkedin.com/in/takundachidanika/"
       },
       {
         "icon": "<path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='3'/>",
@@ -210,7 +232,7 @@
   },
   "footer": {
     "brand": "takunda.chidanika",
-    "blurb": "Software engineer in Harare, Zimbabwe, delivering business transformation through technology.",
+    "blurb": "Software engineer in Harare, Zimbabwe. I design and build the systems that help businesses work better, and add AI where it helps.",
     "siteLinks": [
       {
         "label": "About",
@@ -223,6 +245,10 @@
       {
         "label": "Skills",
         "href": "#skills"
+      },
+      {
+        "label": "Projects",
+        "href": "#work"
       }
     ],
     "contactLinks": [
@@ -231,21 +257,53 @@
         "href": "mailto:tjchidanika@gmail.com"
       },
       {
-        "label": "+263 771 447 300",
-        "href": "tel:+263771447300"
-      },
-      {
         "label": "GitHub",
         "href": "https://github.com/takunda-chidanika",
         "external": true
       },
       {
         "label": "LinkedIn",
-        "href": "https://www.linkedin.com/in/takunda-chidanika/",
+        "href": "https://www.linkedin.com/in/takundachidanika/",
         "external": true
       }
     ],
     "copyright": "© 2026 Takunda Jimmy Chidanika",
-    "tagline": "Software Engineer · AI Engineer"
+    "tagline": "Software & AI Engineer · Harare"
+  },
+  "projects": {
+    "label": "projects",
+    "title": "Problems I've <em>solved.</em>",
+    "items": [
+      {
+        "title": "School Management System",
+        "summary": "A system that runs a school's day-to-day admin.",
+        "tags": [
+          "Freelance",
+          "SaaS",
+          "EdTech"
+        ],
+        "slug": "school-management-system",
+        "type": "Freelance project",
+        "body": [
+          "I designed and built this school management system as a freelance project. It's live at two schools today, serving more than 1,000 students."
+        ]
+      },
+      {
+        "title": "Loan Management System",
+        "summary": "An end-to-end lending platform for a loans business.",
+        "tags": [
+          "Freelance",
+          "Fintech",
+          "Lending"
+        ],
+        "slug": "loan-management-system",
+        "type": "Freelance project",
+        "body": [
+          "A complete lending platform that I built and deployed end to end as a freelance project."
+        ]
+      }
+    ],
+    "cardLink": "View project",
+    "back": "All projects"
   }
 }

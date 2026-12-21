@@ -127,7 +127,8 @@
     key('#about',      { x: W * 0.86, y: H * 0.5,  r: H * 0.22, o: 0.75, sy: 1,   sp: 1,   pulse: 1 });
     key('#experience', { x: W * 0.9,  y: H * 0.5,  r: H * 0.2,  o: 0.5,  sy: 1.7, sp: 0.8, pulse: 1 });
     key('#skills',     { x: W * 0.5,  y: H * 0.55, r: H * 0.3,  o: 0.3,  sy: 0.8, sp: 1.7, pulse: 1.8 });
-    key('#contact',    { x: W * 0.8,  y: H * 0.4,  r: H * 0.27, o: 0.24, sy: 1,   sp: 1,   pulse: 1.3 });
+    key('#work',       { x: W * 0.85, y: H * 0.3,  r: H * 0.2,  o: 0.3,  sy: 1,   sp: 1.2, pulse: 1.4 });
+    key('#contact',    { x: W * 0.8,  y: H * 0.4,  r: H * 0.27, o: 0.4, sy: 1,   sp: 1,   pulse: 1.3 });
     keys.sort(function (p, q) { return p.at - q.at; });
   }
   function mix(a, b, t) { return a + (b - a) * t; }
@@ -169,7 +170,7 @@
   var lLight = new T.Color(0xb7b1a4), lInk = new T.Color(0x544f47);
   function sampleBackground(x, y) {
     var el = document.elementFromPoint(Math.min(W - 1, Math.max(0, x)), Math.min(H - 1, Math.max(0, y)));
-    wantDark = el && el.closest('.band-dark,.contact-band,footer') ? 1 : 0;
+    wantDark = el && el.closest('.band-dark,.contact-band:not(.contact-light),footer') ? 1 : 0;
   }
 
   var cur = null, fade = 0, last = performance.now();

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tjchidanika.com/sitemap.xml
+Sitemap: https://takundachidanika.com/sitemap.xml

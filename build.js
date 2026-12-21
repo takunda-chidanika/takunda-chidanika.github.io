@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Regenerates the marked sections of index.html from content.json.
+// Regenerates the marked sections of index.html from content.json, and
+// generates one project-<slug>.html details page per project from
+// project.template.html.
 //
 //   1. Edit content.json
 //   2. Run: node build.js
@@ -20,18 +22,35 @@ const svc = icon =>
 const cico = icon =>
   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon.replace(/'/g, '"')}</svg>`;
 
+// links like "#about" only work on the home page; elsewhere point back to it
+let page = 'index.html';
+// (#top and #contact exist on every page, so they stay local)
+const everywhere = ['#top', '#contact'];
+const link = href => (href.startsWith('#') && page !== 'index.html' && !everywhere.includes(href)) ? './' + href : href;
+
+const projectFile = p => `project-${p.slug}.html`;
+let current = null; // the project a details page is being built for
+
+const pcard = (p, ix) => `      <a class="pcard reveal" href="${projectFile(p)}">
+        <div class="pix mono">${String(ix).padStart(2, '0')}</div>
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        <div class="ptags">${p.tags.map(t => `<span class="ptag mono">${t}</span>`).join('')}</div>
+        <span class="plink mono">${data.projects.cardLink} <span class="arr" aria-hidden="true">→</span></span>
+      </a>`;
+
 const sections = {
 
   nav(d) {
     const n = d.nav;
-    return n.links.map(l => `      <a href="${l.href}">${l.label}</a>`).join('\n')
-      + `\n      <a class="nav-cta" href="${n.cta.href}">${n.cta.label}</a>`;
+    return n.links.map(l => `      <a href="${link(l.href)}">${l.label}</a>`).join('\n')
+      + `\n      <a class="nav-cta" href="${link(n.cta.href)}">${n.cta.label}</a>`;
   },
 
   mobilenav(d) {
     const n = d.nav;
-    return n.links.map(l => `    <a href="${l.href}">${l.label}</a>`).join('\n')
-      + `\n    <a href="${n.cta.href}">contact</a>`;
+    return n.links.map(l => `    <a href="${link(l.href)}">${l.label}</a>`).join('\n')
+      + `\n    <a href="${link(n.cta.href)}">contact</a>`;
   },
 
   hero(d) {
@@ -69,21 +88,26 @@ ${h.trust.map(t => `          <span><span class="tick">✓</span> ${t}</span>`).
 
   about(d) {
     const a = d.about;
+    const paras = list => list.map(p => `        <p>${p}</p>`).join('\n');
     return `  <section id="about">
     <div class="sec-label mono"><span class="ix">00</span> / ${a.label}</div>
     <h2 class="sec-title reveal">${a.title}</h2>
     <div class="about-grid">
       <div class="about-body reveal">
-${a.paragraphs.map(p => `        <p>${p}</p>`).join('\n')}
-      </div>${a.values && a.values.length ? `
-      <aside class="value reveal">
-${a.values.map(v => `        <div class="v"><div class="vh mono">${v.n}</div><h4>${v.h}</h4><p>${v.p}</p></div>`).join('\n')}
-      </aside>` : ''}
+${paras(a.paragraphs)}
+      </div>${a.steps && a.steps.length ? `
+      <div class="story reveal">
+        <h3 class="story-h mono">${a.stepsHeading}</h3>
+        <ol class="steps">
+${a.steps.map((s, i) => `          <li class="step"><div class="sn mono">${String(i + 1).padStart(2, '0')}</div><h4>${s.h}</h4><p>${s.p}</p></li>`).join('\n')}
+        </ol>
+      </div>` : ''}${a.closing && a.closing.length ? `
+      <div class="about-body reveal">
+${paras(a.closing)}
+      </div>` : ''}
     </div>
   </section>`;
   },
-
-
 
   experience(d) {
     const e = d.experience;
@@ -128,6 +152,48 @@ ${groups}
   </section>`;
   },
 
+  projects(d) {
+    const p = d.projects;
+    return `  <section id="work">
+    <div class="sec-label mono"><span class="ix">00</span> / ${p.label}</div>
+    <h2 class="sec-title reveal">${p.title}</h2>
+    <div class="pgrid">
+${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
+    </div>
+  </section>`;
+  },
+
+  projecthead(d) {
+    const p = current;
+    return `      <section class="page-head">
+        <a class="back-link mono" href="./#work"><span aria-hidden="true">←</span> ${d.projects.back}</a>
+        <div class="kicker mono">${p.type}</div>
+        <h1 class="reveal">${p.title}</h1>
+        <p class="lede reveal">${p.summary}</p>
+      </section>`;
+  },
+
+  projectbody(d) {
+    const p = current, all = d.projects.items;
+    const next = all[(all.indexOf(p) + 1) % all.length];
+    return `  <section class="pdetail">
+    <div class="pdetail-grid">
+      <div class="about-body reveal">
+${p.body.map(t => `        <p>${t}</p>`).join('\n')}${p.link ? `
+        <a class="btn btn-primary pdetail-cta" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${p.link.label} <span class="arr" aria-hidden="true">↗</span></a>` : ''}
+      </div>
+      <aside class="pfacts reveal">
+        <div class="pfact"><div class="pfl mono">Type</div><div>${p.type}</div></div>
+        <div class="pfact"><div class="pfl mono">Tags</div><div class="ptags">${p.tags.map(t => `<span class="ptag mono">${t}</span>`).join('')}</div></div>
+      </aside>
+    </div>
+    <a class="pnext reveal" href="${projectFile(next)}">
+      <span class="pfl mono">Next project</span>
+      <span class="pnext-t">${next.title} <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </section>`;
+  },
+
   contact(d) {
     const c = d.contact;
     const links = c.links.map(l => {
@@ -150,14 +216,14 @@ ${links}
 
   footer(d) {
     const f = d.footer;
-    const site = f.siteLinks.map(l => `          <a href="${l.href}">${l.label}</a>`).join('\n');
+    const site = f.siteLinks.map(l => `          <a href="${link(l.href)}">${l.label}</a>`).join('\n');
     const contact = f.contactLinks.map(l =>
       `          <a href="${l.href}"${l.external ? ' target="_blank" rel="noopener noreferrer"' : ''}${l.download ? ' download' : ''}>${l.label}</a>`
     ).join('\n');
     return `    <div class="wrap">
       <div class="footer-grid">
         <div class="f-brand">
-          <a class="brand" href="#top"><span class="dot"></span>${f.brand}</a>
+          <a class="brand" href="${link('#top')}"><span class="dot"></span>${f.brand}</a>
           <p>${f.blurb}</p>
         </div>
         <nav class="f-col" aria-label="Footer">
@@ -177,26 +243,48 @@ ${contact}
   }
 };
 
-const file = path.join(root, 'index.html');
-let html = fs.readFileSync(file, 'utf8');
-let missing = [];
+const used = new Set();
 
-for (const [name, render] of Object.entries(sections)) {
-  const re = new RegExp(`(<!-- BUILD:${name} -->)[\\s\\S]*?(<!-- /BUILD:${name} -->)`);
-  if (!re.test(html)) { missing.push(name); continue; }
-  const body = render(data);
-  html = html.replace(re, (_, open, close) => `${open}\n${body}\n${close}`);
+// fill every BUILD block found in the html, then number the section labels
+// (/ 00, / 01, ...) by document order so sections can be reordered freely
+function fill(html) {
+  let count = 0;
+  for (const [section, render] of Object.entries(sections)) {
+    const re = new RegExp(`(<!-- BUILD:${section} -->)[\\s\\S]*?(<!-- /BUILD:${section} -->)`);
+    if (!re.test(html)) continue;
+    const body = render(data);
+    html = html.replace(re, (_, open, close) => `${open}\n${body}\n${close}`);
+    used.add(section);
+    count++;
+  }
+  let ix = 0;
+  html = html.replace(/<span class="ix">\d{2}<\/span>/g,
+    () => `<span class="ix">${String(ix++).padStart(2, '0')}</span>`);
+  return { html, count };
 }
 
-// number section labels (/ 00, / 01, ...) by document order, so sections
-// can be reordered in index.html without touching the renderers
-let ix = 0;
-html = html.replace(/<span class="ix">\d{2}<\/span>/g,
-  () => `<span class="ix">${String(ix++).padStart(2, '0')}</span>`);
+// home page: rebuilt in place
+page = 'index.html';
+const home = path.join(root, page);
+const built = fill(fs.readFileSync(home, 'utf8'));
+fs.writeFileSync(home, built.html);
+console.log(`index.html rebuilt from content.json (${built.count} sections).`);
 
-fs.writeFileSync(file, html);
+// one details page per project, generated from project.template.html
+const template = fs.readFileSync(path.join(root, 'project.template.html'), 'utf8');
+const attr = t => t.replace(/<[^>]*>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+for (const p of data.projects.items) {
+  current = p;
+  page = projectFile(p);
+  const out = fill(template).html
+    .replace(/%%TITLE%%/g, attr(p.title))
+    .replace(/%%DESC%%/g, attr(p.summary))
+    .replace(/%%FILE%%/g, page);
+  fs.writeFileSync(path.join(root, page), out);
+  console.log(`${page} generated.`);
+}
 
+const missing = Object.keys(sections).filter(s => !used.has(s));
 if (missing.length) {
-  console.warn(`WARNING - markers not found for: ${missing.join(', ')}`);
+  console.warn(`WARNING - markers not found in any page for: ${missing.join(', ')}`);
 }
-console.log(`index.html rebuilt from content.json (${Object.keys(sections).length - missing.length} sections).`);
