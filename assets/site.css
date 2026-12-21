@@ -321,3 +321,9 @@ footer .brand{color:#fff}
 @media(max-width:700px){.ghost-wrap{display:none}}
 .band-dark :focus-visible,.contact-band :focus-visible,.menu :focus-visible,footer :focus-visible,html.menu-open header.nav :focus-visible{outline-color:var(--accent)}
 .hero h1{font-family:"Patrick Hand",var(--sans);font-weight:400;letter-spacing:0;font-size:clamp(44px,5vw,72px);line-height:1.04}
+/* handwritten headings: section titles, contact, menu groups and project pages */
+.sec-title,.contact-in h2,.page-head h1,.mg-t{font-family:"Patrick Hand",var(--sans);font-weight:400;letter-spacing:0}
+.sec-title{font-size:clamp(42px,5.4vw,74px);line-height:1.04;max-width:26ch}
+.contact-in h2{font-size:clamp(44px,5.9vw,82px);line-height:1.02;max-width:19ch}
+.page-head h1{font-size:clamp(44px,5.8vw,80px);line-height:1.04}
+.mg-t{font-size:clamp(38px,4.4vw,58px)}
