@@ -3,9 +3,9 @@
    Cobalt blueprint blue + white paper + highlighter yellow. DM Sans for text, Tomorrow for labels.
    ============================================================ */
 :root{
-  --dark:#0a1a5a;
-  --dark-2:#060f38;
-  --dark-3:#132876;      /* cards on dark */
+  --dark:#081447;
+  --dark-2:#040a2a;
+  --dark-3:#0f2060;      /* cards on dark */
   --card:#e4eafa;        /* cards on light */
   --paper:#f8faff;       /* light bands */
   --white:#fff;
@@ -159,7 +159,7 @@ html.pre .hero h1:not(.in) .mark .w{color:var(--wt-off)}
 .loop-node rect{animation:loopbox var(--lap) linear infinite;animation-delay:calc(var(--lap) / var(--n) * var(--i))}
 .loop-node text{animation:looptext var(--lap) linear infinite;animation-delay:calc(var(--lap) / var(--n) * var(--i))}
 @keyframes loopgo{to{offset-distance:100%}}
-@keyframes loopbox{0%,10%{stroke:var(--accent);fill:#060f38}18%,100%{stroke:#7f97e6;fill:var(--dark-2)}}
+@keyframes loopbox{0%,10%{stroke:var(--accent);fill:#040a2a}18%,100%{stroke:#7f97e6;fill:var(--dark-2)}}
 @keyframes looptext{0%,10%{fill:var(--accent)}18%,100%{fill:#fff}}
 @media(prefers-reduced-motion:reduce){.loop-dot{display:none}.loop-node rect,.loop-node text{animation:none}}
 
@@ -172,7 +172,7 @@ html.pre .hero h1:not(.in) .mark .w{color:var(--wt-off)}
 
 /* code window */
 .code{background:var(--dark);color:#e9e3d7;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(11,26,74,.55)}
-.code-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:#132876;font-family:var(--mono);font-size:12.5px;color:#a3b5ee}
+.code-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:#0f2060;font-family:var(--mono);font-size:12.5px;color:#a3b5ee}
 .code-bar i{width:11px;height:11px;border-radius:50%;background:#e25c54}
 .code-bar i:nth-child(2){background:#e8b33c}
 .code-bar i:nth-child(3){background:#4fb35e;margin-right:10px}
@@ -238,7 +238,7 @@ html.pre .hero h1:not(.in) .mark .w{color:var(--wt-off)}
 /* ---------- projects ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:52px}
 .pcard{display:flex;flex-direction:column;background:var(--dark-3);color:#fff;padding:30px 30px 36px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%);transition:background .25s,transform .25s}
-.pcard:hover{background:#1a3590;transform:translateY(-4px)}
+.pcard:hover{background:#152b78;transform:translateY(-4px)}
 .pcard .pix{font-family:var(--label);font-size:14px;letter-spacing:.09em;color:var(--accent);margin-bottom:18px}
 .pcard h3{font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.14}
 .pcard p{color:var(--on-dark-soft);font-size:16px;line-height:1.6;margin-top:12px}
@@ -251,7 +251,7 @@ html.pre .hero h1:not(.in) .mark .w{color:var(--wt-off)}
 @media(prefers-reduced-motion:reduce){.pcard,.pcard:hover{transition:none;transform:none}}
 
 /* ---------- contact ---------- */
-.contact-band{--bg:#08154a;color:#fff;overflow:hidden}
+.contact-band{--bg:#061039;color:#fff;overflow:hidden}
 .contact-in{padding:112px 0 96px}
 .contact-in .ck{font-family:var(--label);font-weight:500;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:#ffe76a;margin-bottom:22px}
 .contact-in h2{font-size:clamp(38px,5.4vw,72px);font-weight:500;letter-spacing:-.03em;line-height:1.04;max-width:17ch}
