@@ -84,7 +84,13 @@
         "}"
       ]
     },
-    "ghost": "SOLVE"
+    "ghost": "SOLVE",
+    "photo": {
+      "src": "assets/takunda.jpg",
+      "alt": "Takunda Chidanika, software and AI engineer in Harare, Zimbabwe",
+      "name": "Takunda Chidanika",
+      "role": "Software & AI Engineer · Harare, Zimbabwe"
+    }
   },
   "experience": {
     "label": "career",

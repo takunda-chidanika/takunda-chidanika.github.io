@@ -327,3 +327,12 @@ footer .brand{color:#fff}
 .contact-in h2{font-size:clamp(44px,5.9vw,82px);line-height:1.02;max-width:19ch}
 .page-head h1{font-size:clamp(44px,5.8vw,80px);line-height:1.04}
 .mg-t{font-size:clamp(38px,4.4vw,58px)}
+/* portrait beside the story */
+.me{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.me img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex-shrink:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--accent-ink),0 18px 34px -18px rgba(11,26,74,.55)}
+.me-n{font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.me-r{font-family:var(--label);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px}
+/* page not found */
+.nf{padding:120px 0 140px}
+.nf h1{font-family:"Patrick Hand",var(--sans);font-weight:400;font-size:clamp(46px,6vw,84px);line-height:1.04}
+.nf p{font-size:18px;color:var(--on-dark-soft);margin:22px 0 36px;max-width:46ch}

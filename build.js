@@ -136,7 +136,7 @@ const sections = {
       ];
       return `      <div class="mg">
         <div class="mg-n">${String(i + 1).padStart(2, '0')}</div>
-        <h2 class="mg-t">${g.title}</h2>
+        <div class="mg-t">${g.title}</div>
         <ul>
 ${links.map(l => `          <li><a href="${link(l.href)}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="ml-t">${l.label}</span><span class="ml-d">${l.desc}</span></a></li>`).join('\n')}
         </ul>
@@ -187,7 +187,11 @@ ${h.trust.map(t => `          <span><span class="tick">✓</span> ${t}</span>`).
     <div class="sec-label mono"><span class="ix">00</span> / ${a.label}</div>
     <h2 class="sec-title reveal wt">${words(a.title)}</h2>
     <div class="about-grid">
-      <div class="about-body reveal">
+      <div class="about-body reveal">${a.photo ? `
+        <div class="me">
+          <img src="${a.photo.src}" alt="${a.photo.alt}" width="112" height="112" loading="lazy" decoding="async">
+          <div><div class="me-n">${a.photo.name}</div><div class="me-r">${a.photo.role}</div></div>
+        </div>` : ''}
 ${paras(a.paragraphs)}
       </div>
 ${a.code ? codeCard(a.code) : ''}
@@ -378,6 +382,16 @@ for (const p of data.projects.items) {
   fs.writeFileSync(path.join(root, page), out);
   console.log(`${page} generated.`);
 }
+
+// sitemap: home page plus every project page, dated today
+const SITE = 'https://takundachidanika.com/';
+const today = new Date().toISOString().slice(0, 10);
+const urls = ['', ...data.projects.items.map(projectFile)];
+fs.writeFileSync(path.join(root, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  urls.map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n') +
+  `\n</urlset>\n`);
+console.log(`sitemap.xml written (${urls.length} pages).`);
 
 const missing = Object.keys(sections).filter(s => !used.has(s));
 if (missing.length) {
