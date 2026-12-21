@@ -301,11 +301,10 @@
         "slug": "school-management-system",
         "type": "Freelance project",
         "body": [
-          "Most schools still run on paper registers, spreadsheets and a bursar's ledger. Marks sit with teachers, fees sit with the bursar, and parents hear about both at the end of term. I designed and built this system to put all of it in one place.",
-          "Everyone gets their own view. The head sees enrolment, attendance and fees collected against fees outstanding. Teachers take attendance, enter marks and share learning materials. The bursar sets fee structures, generates invoices, records and verifies payments, and follows up arrears. Parents follow their child's attendance, results, timetable and fee balance, and can send a query to the school. Students see their own timetable, results and materials.",
-          "The part I'm proudest of is the report card workflow. Marks go in once. Report cards are generated from them, submitted by the teacher, then reviewed and approved by the head, carrying the school's stamp and signature. Promotion to the next grade follows the same reviewed path at the end of the year.",
-          "It also covers the rest of school life: timetables, clubs, sports and houses, events, announcements and a photo gallery. Every change is recorded in an audit log, so the school can always see who did what.",
-          "I built it as a freelance project, from the requirements through to user guides and acceptance testing with staff. It is live and in daily use at schools today."
+          "Most schools still run on paper registers, spreadsheets and a bursar's ledger. I designed and built this system to put it all in one place.",
+          "Everyone gets their own view. The head sees enrolment, attendance and fees. Teachers take attendance, enter marks and share materials. The bursar handles invoices, payments and arrears. Parents follow their child's attendance, results and fee balance.",
+          "Marks go in once. Report cards are generated from them, then reviewed and approved by the head.",
+          "I built it as a freelance project, and it is in daily use at schools today."
         ]
       },
       {
@@ -319,12 +318,10 @@
         "slug": "loan-management-system",
         "type": "Freelance project",
         "body": [
-          "A lender lives or dies by its loan book. When applications sit in files, approvals happen by signature and repayments are tracked in spreadsheets, nobody can say with confidence what is owed today. I built this platform to run the whole lending cycle in one system.",
-          "It starts with the client: personal details, employment, addresses and documents. A loan officer captures an application against a loan product, and the system checks it against that product's limits. The application then moves through several approval levels, each with comments and a full history, before it is approved or rejected.",
-          "Approved loans are disbursed and given a repayment schedule. Repayments are recorded one at a time or in bulk, overdue loans are flagged, and existing loans can be topped up. Clients can also hold a savings account, and instalments can be deducted from it automatically when they fall due.",
-          "Clients have their own portal, where they can apply for a loan, upload documents and follow progress.",
-          "Behind it sits full accounting: a chart of accounts, journals, a general ledger, trial balance, income statement, balance sheet and debtors ageing. Management reports cover the portfolio, portfolio at risk, disbursements and collections.",
-          "The platform supports multiple branches and currencies, role-based permissions and an audit trail of every action. I built and deployed it end to end as a freelance project."
+          "A lender lives or dies by its loan book. I built this platform to run the whole lending cycle in one system.",
+          "A loan officer captures the client and the application, and the system checks it against the loan product's limits. It then moves through several approval levels before it is approved or rejected.",
+          "Approved loans are disbursed with a repayment schedule. Repayments are recorded, overdue loans are flagged, and clients can apply and follow progress through their own portal.",
+          "Behind it sits full accounting and portfolio reporting. I built and deployed it end to end as a freelance project."
         ]
       }
     ],
