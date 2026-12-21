@@ -320,3 +320,4 @@ footer .brand{color:#fff}
 @media(prefers-reduced-motion:reduce){.code-run::after{animation:none}}
 @media(max-width:700px){.ghost-wrap{display:none}}
 .band-dark :focus-visible,.contact-band :focus-visible,.menu :focus-visible,footer :focus-visible,html.menu-open header.nav :focus-visible{outline-color:var(--accent)}
+.hero h1{font-family:"Patrick Hand",var(--sans);font-weight:400;letter-spacing:0;font-size:clamp(44px,5vw,72px);line-height:1.04}
