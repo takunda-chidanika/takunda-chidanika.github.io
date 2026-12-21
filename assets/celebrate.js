@@ -4,7 +4,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (typeof Element.prototype.animate !== 'function') return;
 
-  var COLORS = ['#ed5a1f', '#c8470f', '#fbe5d8', '#f4f1ea', '#ffb796'];
+  var COLORS = ['#f5b914', '#268b42', '#13192d', '#edf0f5', '#ffd75e'];
   var MAX_LIVE = 120;
   var live = 0;
   var layer = null;

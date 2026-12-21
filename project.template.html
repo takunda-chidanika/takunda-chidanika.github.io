@@ -7,17 +7,17 @@
 <meta name="description" content="%%DESC%%">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'">
-<meta name="theme-color" content="#141210">
+<meta name="theme-color" content="#13192d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="%%TITLE%% - Takunda Chidanika">
 <meta property="og:description" content="%%DESC%%">
 <meta name="twitter:card" content="summary">
 <meta property="og:url" content="https://takundachidanika.com/%%FILE%%">
 <link rel="canonical" href="https://takundachidanika.com/%%FILE%%">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23141210'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ed5a1f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313192d'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f5b914'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Tomorrow:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/celebrate.js" defer></script>
 <script>document.documentElement.classList.add('pre');</script>
@@ -30,39 +30,39 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="./"><span class="dot"></span>takunda.chidanika</a>
-    <nav class="nav-links" aria-label="Primary">
+    <div class="nav-right">
 <!-- BUILD:nav -->
 <!-- /BUILD:nav -->
-    </nav>
-    <button class="nav-burger" aria-expanded="false" aria-controls="mobilenav" aria-label="Menu">
-      <svg class="bars" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16"/></svg>
-      <svg class="x" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
-    </button>
+      <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="when-closed">Menu</span><span class="when-open">Close</span></button>
+    </div>
   </div>
-  <nav id="mobilenav" class="mobile-nav" aria-label="Mobile">
-<!-- BUILD:mobilenav -->
-<!-- /BUILD:mobilenav -->
-  </nav>
 </header>
+
+<nav id="menu" class="menu" aria-label="Site menu">
+<!-- BUILD:menu -->
+<!-- /BUILD:menu -->
+</nav>
 
 <main id="top">
 
   <!-- PAGE HEAD (dark) -->
-  <div class="band-dark">
+  <div class="band band-dark">
     <div class="wrap">
 <!-- BUILD:projecthead -->
 <!-- /BUILD:projecthead -->
     </div>
   </div>
 
-<div class="wrap">
+  <div class="band band-light">
+    <div class="wrap">
   <!-- PROJECT DETAILS -->
 <!-- BUILD:projectbody -->
 <!-- /BUILD:projectbody -->
-</div>
+    </div>
+  </div>
 
   <!-- CONTACT (dark) -->
-  <div class="contact-band" id="contact">
+  <div class="band contact-band no-notch" id="contact">
     <div class="wrap">
 <!-- BUILD:contact -->
 <!-- /BUILD:contact -->
@@ -104,14 +104,70 @@
       }
     }
 
-    // mobile nav
-    const burger = document.querySelector('.nav-burger'), mnav = document.getElementById('mobilenav');
-    if(burger && mnav){
-      const close = () => { burger.setAttribute('aria-expanded','false'); mnav.classList.remove('open'); };
-      burger.addEventListener('click', () => { const open = mnav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(open)); });
-      document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
-      document.addEventListener('click', e => { if(!e.target.closest('header.nav')) close(); });
-      mnav.addEventListener('click', e => { if(e.target.closest('a')) close(); });
+    // big background words drift a little as the page scrolls
+    const ghosts = qsa('.ghost'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(ghosts.length && !calm){
+      const drift = () => ghosts.forEach(g => {
+        const r = g.parentElement.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > window.innerHeight) return;
+        g.style.transform = 'translateX(' + (r.top / window.innerHeight * 70).toFixed(1) + 'px)';
+      });
+      window.addEventListener('scroll', drift, {passive:true}); drift();
+    }
+
+    // the Java card types itself out, then the console prints
+    const card = document.querySelector('.code');
+    if(card && !calm && !location.search.includes('preview') && 'IntersectionObserver' in window){
+      const src = card.querySelector('.code-src'), outs = [...card.querySelectorAll('.co')];
+      const run = () => {
+        src.style.minHeight = src.offsetHeight + 'px';
+        const parts = [], walk = document.createTreeWalker(src, NodeFilter.SHOW_TEXT);
+        while(walk.nextNode()) parts.push([walk.currentNode, walk.currentNode.data]);
+        parts.forEach(p => p[0].data = '');
+        card.classList.add('typing');
+        let i = 0, n = 0;
+        const t = setInterval(() => {
+          for(let k = 0; k < 3 && i < parts.length; k++){
+            const [node, text] = parts[i];
+            node.data = text.slice(0, ++n);
+            if(n >= text.length){ i++; n = 0; }
+          }
+          if(i < parts.length) return;
+          clearInterval(t); src.style.minHeight = '';
+          outs.forEach((o, j) => setTimeout(() => {
+            o.classList.add('on');
+            if(j === outs.length - 1) card.classList.remove('typing');
+          }, 350 + j * 450));
+        }, 16);
+      };
+      const cio = new IntersectionObserver(es => { if(es[0].isIntersecting){ cio.disconnect(); run(); } }, {threshold:0.45});
+      cio.observe(card);
+    }
+
+    // full-screen menu
+    const mbtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'), root = document.documentElement;
+    if(mbtn && menu){
+      const set = open => {
+        root.classList.toggle('menu-open', open);
+        menu.classList.toggle('open', open);
+        menu.setAttribute('aria-hidden', String(!open));
+        mbtn.setAttribute('aria-expanded', String(open));
+        menu.querySelectorAll('a').forEach(a => a.tabIndex = open ? 0 : -1);
+        if(open){ const first = menu.querySelector('a'); if(first) first.focus({preventScroll:true}); }
+        else if(menu.contains(document.activeElement)) mbtn.focus();
+      };
+      set(false);
+      mbtn.addEventListener('click', () => set(!menu.classList.contains('open')));
+      menu.addEventListener('click', e => { if(e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', e => {
+        if(!menu.classList.contains('open')) return;
+        if(e.key === 'Escape'){ set(false); mbtn.focus(); return; }
+        if(e.key !== 'Tab') return;
+        // keep the keyboard inside the open menu (button + its links)
+        const stops = [mbtn, ...menu.querySelectorAll('a')], i = stops.indexOf(document.activeElement);
+        const next = e.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i === stops.length - 1 ? 0 : i + 1);
+        e.preventDefault(); stops[next].focus();
+      });
     }
 
     if(location.search.includes('preview')){

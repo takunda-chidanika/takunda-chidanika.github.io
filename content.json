@@ -1,33 +1,15 @@
 {
   "nav": {
     "brand": "takunda.chidanika",
-    "links": [
-      {
-        "label": "about",
-        "href": "#about"
-      },
-      {
-        "label": "career",
-        "href": "#experience"
-      },
-      {
-        "label": "skills",
-        "href": "#skills"
-      },
-      {
-        "label": "projects",
-        "href": "#work"
-      }
-    ],
     "cta": {
-      "label": "Get in touch →",
+      "label": "Get in touch",
       "href": "#contact"
     }
   },
   "hero": {
     "kicker": "software & ai engineer · harare, zimbabwe",
     "title": "Bring me a problem.<br>I'll build the system<br><span class=\"mark\">that solves it.</span>",
-    "lede": "Hi, I'm Takunda, a software engineer. Maybe it's an idea you keep returning to, a problem that refuses to go away, or something that has needed fixing for ages. Whatever it is, I'll design and build a smart, dependable system your whole organisation can run on.",
+    "lede": "I'm Takunda. I turn stubborn business problems into dependable systems that whole organisations run on. Fintech and insurtech are my home ground. AI goes in where it earns its place.",
     "primaryCta": {
       "label": "Get in touch",
       "href": "#contact"
@@ -45,71 +27,99 @@
     "badge": "Open to new roles",
     "tag": "// Harare · UTC+2",
     "trust": [],
-    "hint": "Drag to spin"
+    "loop": {
+      "center": "",
+      "caption": "small steps, repeated",
+      "label": "How I work: a loop of requirements, plan, build, test, deploy and improve, then round again.",
+      "stages": [
+        "Requirements",
+        "Plan",
+        "Build",
+        "Test",
+        "Deploy",
+        "Improve"
+      ]
+    }
   },
   "about": {
     "label": "about",
-    "title": "My <em>story.</em>",
+    "title": "Engineer by craft. <em>Problem solver by habit.</em>",
     "paragraphs": [
-      "I'm a software and AI engineer based in Harare, Zimbabwe. I trained at the Harare Institute of Technology, and most of my career has been in microfinance and insurance, designing and building the systems these businesses run on: lending platforms, an ERP for HR, payroll, procurement and claims, and the integrations that connect them to core banking, mobile money and payments.",
-      "Wherever I worked, I noticed the same pattern. Capable people were held back by clumsy tools. Everyone knew about the problem, but no one could find the time to deal with it. Good ideas came up in meetings and quietly died there. So that's the work I chose: finding what's stuck and building the thing that gets it moving again."
+      "I'm a software and AI engineer from Harare, Zimbabwe, trained at the Harare Institute of Technology. I've spent my career in microfinance and insurance, building the systems those businesses run on: lending platforms, an ERP for HR, payroll, procurement and claims, and the integrations that tie them to core banking, mobile money and payments.",
+      "I start with the people doing the work. I find what slows them down, then build the system that removes it. Good software changes how a business works, and the value it delivers is how I measure mine."
     ],
-    "stepsHeading": "From a problem to a working system",
+    "stepsHeading": "How a problem becomes a system",
     "steps": [
       {
-        "h": "You bring it to me",
-        "p": "It could be a rough idea, a nagging problem or a bigger challenge. I keep asking questions until I really get what's behind it."
+        "h": "Bring the problem",
+        "p": "A rough idea, a nagging issue, a big challenge. I ask questions until I understand what is really behind it."
       },
       {
-        "h": "We decide what matters",
-        "p": "We agree on the first thing worth building and on what success should look like for the business."
+        "h": "Agree what matters",
+        "p": "We pick the first thing worth building and define what success means for the business."
       },
       {
-        "h": "I build it",
-        "p": "I design the system, write the code and get a working version into people's hands early. Then I grow it into a secure, reliable solution the whole organisation depends on."
+        "h": "Build it properly",
+        "p": "I design it, write it and put a working version in people's hands early. Then I grow it into a secure, reliable system the whole organisation depends on."
       },
       {
-        "h": "I make it smarter",
-        "p": "Where it makes sense, AI takes on part of the thinking, which frees people up for the work that needs a person."
+        "h": "Make it smarter",
+        "p": "Where it earns its place, AI takes on the thinking, and people get back to the work that needs a person."
       }
     ],
-    "closing": [
-      "Right now that's my job at <strong>Zimnat</strong>, where I lead our development team. I've also gone back to school for an <strong>MTech in Strategy and Innovation</strong>, since I want to know the business as deeply as I know the code."
-    ]
+    "closing": [],
+    "code": {
+      "file": "Takunda.java",
+      "lines": [
+        "public class Takunda implements Engineer {",
+        "  String role = \"Software & AI Engineer\";",
+        "  String base = \"Harare, Zimbabwe\";",
+        "  List<String> builds = List.of(\"fintech\", \"insurtech\");",
+        "  String leads = \"the development team at Zimnat\";",
+        "  String studying = \"MTech in Strategy and Innovation\";",
+        "",
+        "  Solution solve(Problem yours) {",
+        "    return build(understand(yours));",
+        "  }",
+        "}"
+      ]
+    },
+    "ghost": "SOLVE"
   },
   "experience": {
     "label": "career",
-    "title": "My <em>career.</em>",
+    "title": "Where I've <em>done the work.</em>",
     "items": [
       {
         "when": "Aug 2025 - <span class=\"now\">Present</span>",
         "role": "Software Engineer",
         "org": "Zimnat - TENNDAi (Innovation, AI & Data)",
-        "desc": "I lead the development team in Zimnat's innovation, AI and data unit. We design, build and ship solutions for the group and its clients, some of them AI-powered, including an ERP for HR, payroll, procurement and claims, a central API gateway that links our systems to mobile money and payments, and a group-wide data warehouse."
+        "desc": "I lead the development team in Zimnat's innovation, AI and data unit. We design, build and ship for the group and its clients, with AI where it counts: an ERP for HR, payroll, procurement and claims, a central API gateway linking our systems to mobile money and payments, and a group-wide data warehouse."
       },
       {
         "when": "Feb 2022 - Jul 2025",
         "role": "Software Engineer",
         "org": "Untu Capital Limited - Harare",
-        "desc": "I helped a microfinance lender move from paper and spreadsheets to digital. I co-built its credit management system, which handles more than 10,000 transactions a month and connects to Musoni core banking, USSD, WhatsApp and SMS, plus an agent app for civil servant loans that cut paperwork by 98%."
+        "desc": "I helped take a microfinance lender from paper and spreadsheets to digital. I co-built its credit management system, which handles more than 10,000 transactions a month and connects to Musoni core banking, USSD, WhatsApp and SMS, plus an agent app for civil servant loans that cut paperwork by 98%."
       },
       {
         "when": "Aug 2021 - Jan 2022",
         "role": "Software Engineer Intern",
         "org": "CICOSY Zimbabwe - Harare",
-        "desc": "My first job in the industry. I worked in a team building an e-commerce platform with Django, and learned how real client projects run."
+        "desc": "Where I started. I joined a team building an e-commerce platform in Django and learned how real client projects get delivered."
       },
       {
         "when": "2019 - 2023",
         "role": "BTech (Hons) Software Engineering",
         "org": "Harare Institute of Technology",
-        "desc": "Where it all began: four years learning how to design and build software."
+        "desc": "Four years learning to design and build software. The foundation for everything since."
       }
-    ]
+    ],
+    "ghost": "LEAD"
   },
   "skills": {
     "label": "skills, education & certification",
-    "title": "What I <em>work with.</em>",
+    "title": "The tools <em>of my craft.</em>",
     "rows": [
       {
         "label": "Leadership",
@@ -124,11 +134,11 @@
         "label": "Languages",
         "chips": [
           "Java",
+          "Python",
           "Spring Boot",
           "Hibernate",
           "Angular",
           "TypeScript",
-          "Python",
           "PHP",
           "Flutter"
         ]
@@ -195,10 +205,11 @@
           ]
         }
       ]
-    }
+    },
+    "ghost": "CRAFT"
   },
   "contact": {
-    "kicker": "~/ get-in-touch",
+    "kicker": "Let's build",
     "title": "Got a problem worth solving? <em>Let's talk.</em>",
     "cta": {
       "label": "Email me",
@@ -232,7 +243,7 @@
   },
   "footer": {
     "brand": "takunda.chidanika",
-    "blurb": "Software engineer in Harare, Zimbabwe. I design and build the systems that help businesses work better, and add AI where it helps.",
+    "blurb": "Software and AI engineer in Harare, Zimbabwe. I build the systems that help businesses work better.",
     "siteLinks": [
       {
         "label": "About",
@@ -267,7 +278,7 @@
         "external": true
       }
     ],
-    "copyright": "© 2026 Takunda Jimmy Chidanika",
+    "copyright": "© 2026 Takunda Chidanika",
     "tagline": "Software & AI Engineer · Harare"
   },
   "projects": {
@@ -276,7 +287,7 @@
     "items": [
       {
         "title": "School Management System",
-        "summary": "A system that runs a school's day-to-day admin.",
+        "summary": "Runs a school's day-to-day admin.",
         "tags": [
           "Freelance",
           "SaaS",
@@ -285,12 +296,12 @@
         "slug": "school-management-system",
         "type": "Freelance project",
         "body": [
-          "I designed and built this school management system as a freelance project. It's live at two schools today, serving more than 1,000 students."
+          "Designed and built as a freelance project. Live at two schools today, serving more than 1,000 students."
         ]
       },
       {
         "title": "Loan Management System",
-        "summary": "An end-to-end lending platform for a loans business.",
+        "summary": "A complete lending platform, built end to end.",
         "tags": [
           "Freelance",
           "Fintech",
@@ -299,11 +310,67 @@
         "slug": "loan-management-system",
         "type": "Freelance project",
         "body": [
-          "A complete lending platform that I built and deployed end to end as a freelance project."
+          "A complete lending platform. I built it and deployed it end to end as a freelance project."
         ]
       }
     ],
     "cardLink": "View project",
-    "back": "All projects"
+    "back": "All projects",
+    "ghost": "BUILD"
+  },
+  "menu": {
+    "groups": [
+      {
+        "title": "About",
+        "links": [
+          {
+            "label": "My story",
+            "desc": "Who I am, how I work",
+            "href": "#about"
+          },
+          {
+            "label": "Career",
+            "desc": "Where I've done the work",
+            "href": "#experience"
+          },
+          {
+            "label": "Skills",
+            "desc": "The tools of my craft",
+            "href": "#skills"
+          }
+        ]
+      },
+      {
+        "title": "Work",
+        "projects": true,
+        "links": [
+          {
+            "label": "All projects",
+            "desc": "Every problem solved",
+            "href": "#work"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email me",
+            "desc": "tjchidanika@gmail.com",
+            "href": "mailto:tjchidanika@gmail.com"
+          },
+          {
+            "label": "LinkedIn",
+            "desc": "in/takundachidanika",
+            "href": "https://www.linkedin.com/in/takundachidanika/"
+          },
+          {
+            "label": "GitHub",
+            "desc": "takunda-chidanika",
+            "href": "https://github.com/takunda-chidanika"
+          }
+        ]
+      }
+    ]
   }
 }

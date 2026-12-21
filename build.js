@@ -16,9 +16,6 @@ const path = require('path');
 const root = __dirname;
 const data = JSON.parse(fs.readFileSync(path.join(root, 'content.json'), 'utf8'));
 
-const svc = icon =>
-  `<svg class="svc-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon.replace(/'/g, '"')}</svg>`;
-
 const cico = icon =>
   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon.replace(/'/g, '"')}</svg>`;
 
@@ -39,18 +36,117 @@ const pcard = (p, ix) => `      <a class="pcard reveal" href="${projectFile(p)}"
         <span class="plink mono">${data.projects.cardLink} <span class="arr" aria-hidden="true">→</span></span>
       </a>`;
 
+// wrap every word of a heading in a span so it can fill in word by word.
+// Tags in the heading (<em>, <br>, <span>) are left as they are.
+function words(html) {
+  let n = 0;
+  return html.split(/(<[^>]+>)/).map(part =>
+    part.startsWith('<') ? part : part.replace(/[^\s]+/g, w => `<span class="w" style="--w:${n++}">${w}</span>`)
+  ).join('');
+}
+
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// hand-drawn (Excalidraw-style) box outline for the story steps: two slightly
+// different passes of the same wobbly rectangle, stretched behind each step
+const BOXES = [
+  ['M3,4 C30,2.5 70,3.5 97.5,2.5 C98.5,30 97.5,70 98.5,96.5 C70,98 30,97 2.5,98 C1.5,70 2.5,30 3,4 Z',
+   'M2,2.5 C32,4 68,2 98.5,4 C97,32 99,68 97.5,98 C68,96.5 32,98.5 1.5,96.5 C3,68 1.5,32 2,2.5'],
+  ['M2.5,2.5 C30,4 70,2.5 98,3.5 C97,30 98.5,70 97.5,97.5 C70,96.5 30,98 3,97 C2,70 3,30 2.5,2.5 Z',
+   'M3.5,3.5 C32,2 68,4 97,2.5 C98.5,32 97,68 98.5,96.5 C68,98.5 32,96.5 2,98 C1.5,68 3,32 3.5,3.5']
+];
+const sketchBox = i => {
+  const [one, two] = BOXES[i % BOXES.length];
+  return `<svg class="sk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sk-fill" d="${one}"/><path d="${one}"/><path d="${two}"/></svg>`;
+};
+const sketchArrow = `
+          <li class="farrow" aria-hidden="true"><svg viewBox="0 0 60 24" width="52" height="21"><path d="M3,13 C16,9.5 36,15.5 55,11.5"/><path d="M4,11.5 C18,14 38,10 54,12.5"/><path d="M45,4.5 L56,12 L46,19.5"/></svg></li>
+`;
+
+// huge faint word that sits behind a section
+const ghost = w => w ? `\n    <div class="ghost-wrap" aria-hidden="true"><span class="ghost">${w}</span></div>` : '';
+
+// minimal Java colouring for the code card
+function java(line) {
+  const re = /("[^"]*")|\b(public|class|implements|return|new)\b|\b([A-Z]\w*)\b|\b([a-z]\w*)(?=\()/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(line))) {
+    out += esc(line.slice(last, m.index));
+    const cls = m[1] ? 'c-str' : m[2] ? 'c-kw' : m[3] ? 'c-type' : 'c-fn';
+    out += `<span class="${cls}">${esc(m[0])}</span>`;
+    last = re.lastIndex;
+  }
+  return out + esc(line.slice(last));
+}
+
+// code-editor card that introduces the person as a small Java class, The page
+// script types it out when it scrolls in.
+function codeCard(c) {
+  return `      <div class="code reveal">
+        <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i>${c.file}</div>
+<pre class="code-src">${c.lines.map(java).join('\n')}</pre>
+      </div>`;
+}
+
+// loop diagram for the intro: stages sit on an ellipse, joined by arrows,
+// clockwise from the top
+function loopDiagram(loop) {
+  const CX = 250, CY = 200, RX = 182, RY = 146, GAP = 21;
+  const f = v => v.toFixed(1);
+  const at = deg => { const r = deg * Math.PI / 180; return [CX + RX * Math.cos(r), CY + RY * Math.sin(r)]; };
+  const n = loop.stages.length, stepDeg = 360 / n;
+
+  const arrows = loop.stages.map((_, i) => {
+    const from = -90 + i * stepDeg + GAP, to = -90 + (i + 1) * stepDeg - GAP, mid = (from + to) / 2;
+    const [sx, sy] = at(from), [ex, ey] = at(to), [mx, my] = at(mid);
+    const r = to * Math.PI / 180, ang = Math.atan2(RY * Math.cos(r), -RX * Math.sin(r));
+    const wing = da => `${f(ex - 10 * Math.cos(ang + da))},${f(ey - 10 * Math.sin(ang + da))}`;
+    return `                  <path d="M${f(sx)},${f(sy)} Q${f(2 * mx - (sx + ex) / 2)},${f(2 * my - (sy + ey) / 2)} ${f(ex)},${f(ey)}"/><path d="M${wing(0.5)} L${f(ex)},${f(ey)} L${wing(-0.5)}"/>`;
+  }).join('\n');
+
+  const nodes = loop.stages.map((label, i) => {
+    const [x, y] = at(-90 + i * stepDeg), w = Math.max(84, label.length * 8.6 + 36), h = 40;
+    return `                <g class="loop-node" style="--i:${i}"><rect x="${f(x - w / 2)}" y="${f(y - h / 2)}" width="${f(w)}" height="${h}" rx="${h / 2}"/><text x="${f(x)}" y="${f(y + 5.5)}">${label}</text></g>`;
+  }).join('\n');
+
+  const track = `M${CX},${CY - RY} A${RX},${RY} 0 1 1 ${CX - 0.1},${CY - RY}`;
+  return `              <svg class="loop" viewBox="0 0 500 400" role="img" aria-label="${loop.label}" style="--n:${n}">
+                <g class="loop-arrows">
+${arrows}
+                </g>
+                <circle class="loop-dot" r="5" style="offset-path:path('${track}')"/>
+${nodes}
+${loop.center ? `                <text class="loop-center" x="${CX}" y="${CY + 6}">${loop.center}</text>
+` : ''}${loop.caption ? `                <text class="loop-caption" x="${CX}" y="${loop.center ? CY + 36 : CY + 5}">${loop.caption}</text>
+` : ''}              </svg>`;
+}
+
 const sections = {
 
   nav(d) {
-    const n = d.nav;
-    return n.links.map(l => `      <a href="${link(l.href)}">${l.label}</a>`).join('\n')
-      + `\n      <a class="nav-cta" href="${link(n.cta.href)}">${n.cta.label}</a>`;
+    const c = d.nav.cta;
+    return `      <a class="pill pill-solid nav-cta" href="${link(c.href)}">${c.label}</a>`;
   },
 
-  mobilenav(d) {
-    const n = d.nav;
-    return n.links.map(l => `    <a href="${link(l.href)}">${l.label}</a>`).join('\n')
-      + `\n    <a href="${link(n.cta.href)}">contact</a>`;
+  menu(d) {
+    const groups = d.menu.groups.map((g, i) => {
+      const links = [
+        ...(g.projects ? d.projects.items.map(p => ({ label: p.title, desc: p.summary, href: projectFile(p) })) : []),
+        ...(g.links || [])
+      ];
+      return `      <div class="mg">
+        <div class="mg-n">${String(i + 1).padStart(2, '0')}</div>
+        <h2 class="mg-t">${g.title}</h2>
+        <ul>
+${links.map(l => `          <li><a href="${link(l.href)}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="ml-t">${l.label}</span><span class="ml-d">${l.desc}</span></a></li>`).join('\n')}
+        </ul>
+      </div>`;
+    }).join('\n');
+    return `  <div class="wrap">
+    <div class="menu-grid">
+${groups}
+    </div>
+  </div>`;
   },
 
   hero(d) {
@@ -58,23 +154,21 @@ const sections = {
     return `      <section class="hero">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="kicker mono">${h.kicker}</div>
-            <h1 class="reveal">${h.title}</h1>
+            <div class="kicker">${h.kicker}</div>
+            <h1 class="reveal wt">${words(h.title)}</h1>
             <p class="lede reveal">${h.lede}</p>
             <div class="hero-actions reveal">
-              <a class="btn btn-primary" href="${h.primaryCta.href}"${h.primaryCta.download ? ' download' : ''}>${h.primaryCta.label} <span class="arr" aria-hidden="true">→</span></a>
-${h.secondaryCta ? `              <a class="btn btn-on-dark-ghost" href="${h.secondaryCta.href}"${h.secondaryCta.download ? ' download' : ''}>${h.secondaryCta.label}</a>\n` : ''}            </div>
+              <a class="btn btn-light" href="${h.primaryCta.href}"${h.primaryCta.download ? ' download' : ''}>${h.primaryCta.label} <span class="arr" aria-hidden="true">→</span></a>
+${h.secondaryCta ? `              <a class="pill" href="${h.secondaryCta.href}"${h.secondaryCta.download ? ' download' : ''}>${h.secondaryCta.label}</a>\n` : ''}            </div>
             <div class="hero-social mono reveal">
 ${h.social.map(s => `              <a href="${s.href}" target="_blank" rel="noopener noreferrer">${s.label} <span class="ar" aria-hidden="true">↗</span></a>`).join('\n')}
             </div>
           </div>
           <div class="hero-visual reveal">
-            <div class="hero-3d">
-              <span class="eye-corner tl"></span>
-              <span class="eye-corner br"></span>
-              <span class="eye-badge"><span class="lv"></span>${h.badge}</span>
-              <span class="eye-tag">${h.tag}</span>${h.hint ? `
-              <span class="hero-hint mono" aria-hidden="true">${h.hint}</span>` : ''}
+            <div class="hero-loop">
+${loopDiagram(h.loop)}
+              <span class="hv-badge"><span class="lv"></span>${h.badge}</span>
+              <span class="hv-tag">${h.tag}</span>
             </div>
           </div>
         </div>${h.trust && h.trust.length ? `
@@ -89,23 +183,24 @@ ${h.trust.map(t => `          <span><span class="tick">✓</span> ${t}</span>`).
   about(d) {
     const a = d.about;
     const paras = list => list.map(p => `        <p>${p}</p>`).join('\n');
-    return `  <section id="about">
+    return `  <section id="about">${ghost(a.ghost)}
     <div class="sec-label mono"><span class="ix">00</span> / ${a.label}</div>
-    <h2 class="sec-title reveal">${a.title}</h2>
+    <h2 class="sec-title reveal wt">${words(a.title)}</h2>
     <div class="about-grid">
       <div class="about-body reveal">
 ${paras(a.paragraphs)}
-      </div>${a.steps && a.steps.length ? `
-      <div class="story reveal">
-        <h3 class="story-h mono">${a.stepsHeading}</h3>
-        <ol class="steps">
-${a.steps.map((s, i) => `          <li class="step"><div class="sn mono">${String(i + 1).padStart(2, '0')}</div><h4>${s.h}</h4><p>${s.p}</p></li>`).join('\n')}
-        </ol>
-      </div>` : ''}${a.closing && a.closing.length ? `
-      <div class="about-body reveal">
+      </div>
+${a.code ? codeCard(a.code) : ''}
+    </div>${a.steps && a.steps.length ? `
+    <div class="story reveal">
+      <h3 class="story-h">${a.stepsHeading}</h3>
+      <ol class="flow">
+${a.steps.map((s, i) => `          <li class="fstep${i === a.steps.length - 1 ? ' fstep-end' : ''}">${sketchBox(i)}<div class="sn">${i + 1}.</div><h4>${s.h}</h4><p>${s.p}</p></li>`).join(sketchArrow)}
+      </ol>
+    </div>` : ''}${a.closing && a.closing.length ? `
+    <div class="about-body reveal" style="margin-top:48px">
 ${paras(a.closing)}
-      </div>` : ''}
-    </div>
+    </div>` : ''}
   </section>`;
   },
 
@@ -119,9 +214,9 @@ ${paras(a.closing)}
           <p class="tl-desc">${j.desc}</p>
         </div>
       </li>`).join('\n');
-    return `  <section id="experience">
+    return `  <section id="experience">${ghost(e.ghost)}
     <div class="sec-label mono"><span class="ix">03</span> / ${e.label}</div>
-    <h2 class="sec-title reveal">${e.title}</h2>
+    <h2 class="sec-title reveal wt">${words(e.title)}</h2>
     <ol class="tl">
 ${items}
     </ol>
@@ -137,9 +232,9 @@ ${items}
           <div class="eh mono">${g.heading}</div>
 ${g.items.map(i => `          <div class="edu-item"><b>${i.title}${i.note ? `<span class="etag mono">${i.note}</span>` : ''}</b><span class="em mono">${i.meta}</span></div>`).join('\n')}
         </div>`).join('\n');
-    return `  <section id="skills">
+    return `  <section id="skills">${ghost(s.ghost)}
     <div class="sec-label mono"><span class="ix">04</span> / ${s.label}</div>
-    <h2 class="sec-title reveal">${s.title}</h2>
+    <h2 class="sec-title reveal wt">${words(s.title)}</h2>
     <div class="grid-2">
       <div class="reveal">
 ${rows}
@@ -154,9 +249,9 @@ ${groups}
 
   projects(d) {
     const p = d.projects;
-    return `  <section id="work">
+    return `  <section id="work">${ghost(p.ghost)}
     <div class="sec-label mono"><span class="ix">00</span> / ${p.label}</div>
-    <h2 class="sec-title reveal">${p.title}</h2>
+    <h2 class="sec-title reveal wt">${words(p.title)}</h2>
     <div class="pgrid">
 ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
     </div>
@@ -167,8 +262,8 @@ ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
     const p = current;
     return `      <section class="page-head">
         <a class="back-link mono" href="./#work"><span aria-hidden="true">←</span> ${d.projects.back}</a>
-        <div class="kicker mono">${p.type}</div>
-        <h1 class="reveal">${p.title}</h1>
+        <div class="kicker">${p.type}</div>
+        <h1 class="reveal wt">${words(p.title)}</h1>
         <p class="lede reveal">${p.summary}</p>
       </section>`;
   },
@@ -180,7 +275,7 @@ ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
     <div class="pdetail-grid">
       <div class="about-body reveal">
 ${p.body.map(t => `        <p>${t}</p>`).join('\n')}${p.link ? `
-        <a class="btn btn-primary pdetail-cta" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${p.link.label} <span class="arr" aria-hidden="true">↗</span></a>` : ''}
+        <a class="btn btn-dark pdetail-cta" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${p.link.label} <span class="arr" aria-hidden="true">↗</span></a>` : ''}
       </div>
       <aside class="pfacts reveal">
         <div class="pfact"><div class="pfl mono">Type</div><div>${p.type}</div></div>
@@ -204,9 +299,9 @@ ${p.body.map(t => `        <p>${t}</p>`).join('\n')}${p.link ? `
     }).join('\n');
     return `      <div class="contact-in">
         <div class="ck mono">${c.kicker}</div>
-        <h2 class="reveal">${c.title}</h2>
+        <h2 class="reveal wt">${words(c.title)}</h2>
         <div class="crow reveal">
-          <a class="btn btn-primary" href="${c.cta.href}">${c.cta.label} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="${c.cta.href}">${c.cta.label} <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="clinks reveal">
 ${links}
