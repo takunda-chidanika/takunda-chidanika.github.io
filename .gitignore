@@ -4,3 +4,9 @@
 # working notes, not part of the published site
 SEO.md
 PROJECT-PAGES.md
+
+# Vue build
+node_modules/
+dist/
+.vite/
+.vite-ssg-temp/

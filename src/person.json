@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Takunda Chidanika",
+  "jobTitle": "Software Engineer and AI Engineer",
+  "description": "Software and AI engineer in Harare, Zimbabwe, building fintech and insurtech systems.",
+  "url": "https://takundachidanika.com/",
+  "image": "https://takundachidanika.com/assets/takunda.jpg",
+  "email": "mailto:tjchidanika@gmail.com",
+  "address": {"@type": "PostalAddress", "addressLocality": "Harare", "addressCountry": "ZW"},
+  "worksFor": {"@type": "Organization", "name": "Zimnat"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Harare Institute of Technology"},
+  "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Project Management Professional (PMP)"},
+  "knowsAbout": ["Software engineering", "AI engineering", "Fintech", "Insurtech", "Java", "Spring Boot", "Python", "System design", "Technical leadership"],
+  "sameAs": [
+    "https://www.linkedin.com/in/takundachidanika/",
+    "https://github.com/takunda-chidanika"
+  ]
+}
