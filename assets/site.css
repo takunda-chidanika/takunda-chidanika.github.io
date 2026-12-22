@@ -426,3 +426,14 @@ html.pre .story:not(.in) .farrow path{stroke-dashoffset:1}
 .story.in .fstep .sn{display:inline-block;animation:snpop .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i,0) * .42s + .45s)}
 @keyframes snpop{from{transform:scale(.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){html.pre .story:not(.in) .fstep{opacity:1;transform:none}html.pre .story:not(.in) .farrow path{stroke-dashoffset:0}.fstep,.farrow path{transition:none}.story.in .fstep:hover{transform:none}.story.in .fstep-end .sk-fill,.story.in .fstep .sn{animation:none}}
+/* contact section in light mode */
+.contact-band{--bg:#fff;background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.contact-band .wt{--wt-on:var(--ink);--wt-muted:#7f8fc4;--wt-off:rgba(11,26,74,.14)}
+.contact-in .ck{color:var(--accent-ink)}
+.contact-band .btn-light{background:var(--dark);color:#fff}
+.contact-band .btn-light:hover{background:var(--accent);color:var(--dark)}
+.contact-band .clink{background:var(--card);color:var(--ink)}
+.contact-band a.clink:hover{background:#d3dcf5}
+.contact-band .clink .cl{color:var(--ink-faint)}
+.contact-band .clink .cl svg{color:var(--accent-ink)}
+.contact-band :focus-visible{outline-color:var(--accent-ink)}

@@ -57,10 +57,16 @@ async function page(req) {
 
 async function asset(req, fontHost) {
   const cache = await caches.open(CACHE);
-  const hit = await cache.match(req, { ignoreSearch: !fontHost });
-  const fresh = fetch(req).then(r => { if (r.ok) cache.put(req, r.clone()); return r; });
-  if (hit) { fresh.catch(() => {}); return hit; }
-  return fresh;
+  const hit = () => cache.match(req, { ignoreSearch: !fontHost });
+  const fresh = () => fetch(req).then(r => { if (r.ok) cache.put(req, r.clone()); return r; });
+  // styles and scripts: newest first, so a change shows on the very next visit
+  if (/\.(css|js)$/.test(new URL(req.url).pathname)) {
+    try { return await fresh(); } catch (e) { const h = await hit(); if (h) return h; throw e; }
+  }
+  // images and fonts: saved copy first, refreshed quietly
+  const h = await hit();
+  if (h) { fresh().catch(() => {}); return h; }
+  return fresh();
 }
 
 self.addEventListener('fetch', e => {
