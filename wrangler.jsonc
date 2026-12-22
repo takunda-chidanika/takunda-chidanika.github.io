@@ -1,0 +1,13 @@
+// Cloudflare deployment settings. The project runs "npm run build", then
+// "npx wrangler deploy", which publishes the dist/ folder described here.
+{
+  "name": "takunda-chidanika-website",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // /project-x serves project-x.html, and *.html redirects to the clean address
+    "html_handling": "auto-trailing-slash",
+    // unknown addresses get the site's own 404.html
+    "not_found_handling": "404-page"
+  }
+}
