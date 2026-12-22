@@ -355,9 +355,39 @@ footer .brand{color:#fff}
 .car-dark .car-frame{background:var(--dark);border-color:var(--dark)}
 .car-frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
 .car-slide figcaption{font-size:14.5px;color:var(--ink-faint);margin-top:10px;min-height:2.6em}
-.car-nav{display:flex;align-items:center;gap:14px;margin-top:6px}
-.car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+/* transition: the image coming in fades up and grows a little, its caption follows */
+[data-carousel] .car-frame img{opacity:.25;transform:scale(.94);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-carousel] .car-slide figcaption{opacity:0;transform:translateY(8px);transition:opacity .5s ease .25s,transform .5s ease .25s}
+[data-carousel] .is-active .car-frame img{opacity:1;transform:none}
+[data-carousel] .is-active figcaption{opacity:1;transform:none}
+.car-progress{height:3px;background:var(--line);margin-top:2px;overflow:hidden}
+.car-progress i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.car.playing .car-progress i{animation:carfill var(--car-ms,5000ms) linear forwards}
+@keyframes carfill{to{transform:scaleX(1)}}
+.car-nav{display:flex;align-items:center;gap:14px;margin-top:14px}
+.car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s,color .2s,opacity .2s,transform .2s}
 .car-btn:hover:not(:disabled){background:var(--ink);color:#fff}
+.car-btn:active:not(:disabled){transform:scale(.94)}
 .car-btn:disabled{opacity:.3;cursor:default}
+.car-toggle{font-size:11px;margin-left:auto}
 .car-count{font-size:13px;color:var(--ink-soft);min-width:48px;text-align:center}
-@media(prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}}
+.car-btn-light{border-color:rgba(255,255,255,.55);color:#fff}
+.car-btn-light:hover:not(:disabled){background:#fff;color:var(--dark)}
+@media(prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}[data-carousel] .car-frame img,[data-carousel] .car-slide figcaption{opacity:1;transform:none;transition:none}.car-progress{display:none}}
+/* landing page: projects in one row that scrolls sideways */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hl-nav{display:flex;gap:10px;flex-shrink:0;padding-bottom:6px}
+#work .pgrid{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 0 6px;margin-top:42px;outline-offset:6px}
+#work .pgrid::-webkit-scrollbar{display:none}
+#work .pcard{flex:0 0 min(420px,84vw);scroll-snap-align:start;transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1),opacity .7s cubic-bezier(.2,.7,.2,1);transition-delay:0s,0s,calc(var(--i,0) * .12s)}
+html.pre #work .pcard.reveal:not(.in){opacity:0;transform:translateX(60px)}
+#work .pcard.reveal.in{transition-delay:0s,calc(var(--i,0) * .12s),calc(var(--i,0) * .12s)}
+#work .pcard.reveal.in.settled{transition-delay:0s}
+.pthumb{margin:-30px -30px 26px;aspect-ratio:16/10;overflow:hidden;background:var(--dark);border-bottom:1px solid var(--dark-line)}
+.pthumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pthumb img{transform:scale(1.06)}
+.hl-bar{height:3px;background:rgba(255,255,255,.14);margin-top:22px;overflow:hidden}
+.hl-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(.3);transition:transform .2s linear}
+@media(max-width:700px){.hl-nav{display:none}}
+@media(prefers-reduced-motion:reduce){html.pre #work .pcard.reveal:not(.in){opacity:1;transform:none}#work .pgrid{scroll-behavior:auto}.pthumb img,.pcard:hover .pthumb img{transition:none;transform:none}}
+.hl-fits .hl-nav,.hl-fits .hl-bar{display:none}

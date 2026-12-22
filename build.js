@@ -28,7 +28,8 @@ const link = href => (href.startsWith('#') && page !== 'index.html' && !everywhe
 const projectFile = p => `project-${p.slug}.html`;
 let current = null; // the project a details page is being built for
 
-const pcard = (p, ix) => `      <a class="pcard reveal" href="${projectFile(p)}">
+const pcard = (p, ix) => `      <a class="pcard reveal" href="${projectFile(p)}" style="--i:${ix - 1}">${p.diagram && p.diagram.thumb ? `
+        <div class="pthumb"><img src="${p.diagram.thumb}" alt="" width="640" height="400" loading="lazy" decoding="async"></div>` : ''}
         <div class="pix mono">${String(ix).padStart(2, '0')}</div>
         <h3>${p.title}</h3>
         <p>${p.summary}</p>
@@ -255,10 +256,17 @@ ${groups}
     const p = d.projects;
     return `  <section id="work">${ghost(p.ghost)}
     <div class="sec-label mono"><span class="ix">00</span> / ${p.label}</div>
-    <h2 class="sec-title reveal wt">${words(p.title)}</h2>
-    <div class="pgrid">
+    <div class="sec-head">
+      <h2 class="sec-title reveal wt">${words(p.title)}</h2>
+      <div class="hl-nav" data-hlist-nav>
+        <button class="car-btn car-btn-light" type="button" data-dir="-1" aria-label="${p.labels.left}"><span aria-hidden="true">←</span></button>
+        <button class="car-btn car-btn-light" type="button" data-dir="1" aria-label="${p.labels.right}"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="pgrid" data-hlist tabindex="0" role="group" aria-label="${p.labels.list}">
 ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
     </div>
+    <div class="hl-bar" aria-hidden="true"><i></i></div>
   </section>`;
   },
 
@@ -283,22 +291,27 @@ ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
     const p = current, all = d.projects.items;
     const next = all[(all.indexOf(p) + 1) % all.length];
     const L = d.projects.labels;
-    const slides = [p.diagram, ...(p.shots || [])].filter(Boolean);
+    // the diagram first, then at most 4 screens
+    const slides = [p.diagram, ...(p.shots || []).slice(0, 4)].filter(Boolean);
+    const many = slides.length > 1;
+    const heading = (p.shots && p.shots.length) ? L.gallery : L.architecture;
     const media = slides.length ? `
     <div class="pmedia reveal">
-      <h2 class="pmedia-h mono">${L.gallery}</h2>
-      <div class="car" data-carousel>
-        <div class="car-track" tabindex="0" aria-label="${L.gallery}">
-${slides.map((f, i) => `          <figure class="car-slide${f === p.diagram ? ' car-dark' : ''}">
+      <h2 class="pmedia-h mono">${heading}</h2>
+      <div class="car"${many ? ' data-carousel' : ''}>
+        <div class="car-track"${many ? ` tabindex="0" aria-label="${heading}"` : ''}>
+${slides.map((f, i) => `          <figure class="car-slide${i ? '' : ' is-active'}${f === p.diagram ? ' car-dark' : ''}">
             <a class="car-frame" href="${f.src}" target="_blank" rel="noopener" title="${L.open}"><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></a>
             <figcaption>${f.caption}</figcaption>
           </figure>`).join('\n')}
-        </div>
+        </div>${many ? `
+        <div class="car-progress" aria-hidden="true"><i></i></div>
         <div class="car-nav">
           <button class="car-btn" type="button" data-dir="-1" aria-label="${L.prev}"><span aria-hidden="true">←</span></button>
-          <span class="car-count mono" aria-live="polite"><b data-cur>1</b> / ${slides.length}</span>
+          <span class="car-count mono"><b data-cur>1</b> / ${slides.length}</span>
           <button class="car-btn" type="button" data-dir="1" aria-label="${L.next}"><span aria-hidden="true">→</span></button>
-        </div>
+          <button class="car-btn car-toggle" type="button" data-toggle data-pause="${L.pause}" data-play="${L.play}" aria-label="${L.pause}"><span aria-hidden="true">❚❚</span></button>
+        </div>` : ''}
       </div>
     </div>` : '';
     return `  <section class="pdetail">

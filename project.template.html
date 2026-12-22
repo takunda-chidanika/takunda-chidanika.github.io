@@ -161,19 +161,65 @@
       cio.observe(card);
     }
 
-    // image carousels
+    // image carousels: buttons, swipe, arrow keys, and auto-play that loops
     qsa('[data-carousel]').forEach(car => {
-      const track = car.querySelector('.car-track'), n = track.children.length;
-      const cur = car.querySelector('[data-cur]'), btns = car.querySelectorAll('.car-btn');
+      const track = car.querySelector('.car-track'), slides = [...track.children], n = slides.length;
+      const cur = car.querySelector('[data-cur]'), toggle = car.querySelector('[data-toggle]');
+      const MS = 5000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, timer = null, userPaused = still, hover = false, focus = false, visible = false;
+      car.style.setProperty('--car-ms', MS + 'ms');
       const index = () => Math.round(track.scrollLeft / (track.scrollWidth / n));
-      const sync = () => { const i = index(); cur.textContent = i + 1; btns[0].disabled = i === 0; btns[1].disabled = i === n - 1; };
-      const go = i => track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (track.scrollWidth / n) });
-      btns.forEach(b => b.addEventListener('click', () => go(index() + (+b.dataset.dir))));
+      const show = k => { i = k; cur.textContent = i + 1; slides.forEach((s, j) => s.classList.toggle('is-active', j === i)); };
+      const go = k => { k = (k + n) % n; track.scrollTo({ left: k * (track.scrollWidth / n) }); show(k); };
+      const stop = () => { clearTimeout(timer); timer = null; car.classList.remove('playing'); };
+      const play = () => {
+        stop();
+        if(userPaused || hover || focus || !visible || document.hidden) return;
+        void car.offsetWidth; car.classList.add('playing');
+        timer = setTimeout(() => { go(i + 1); play(); }, MS);
+      };
+      const setPaused = p => {
+        userPaused = p;
+        toggle.setAttribute('aria-label', p ? toggle.dataset.play : toggle.dataset.pause);
+        toggle.firstElementChild.textContent = p ? '\u25B6' : '\u275A\u275A';
+        play();
+      };
+      car.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => { go(i + (+b.dataset.dir)); setPaused(true); }));
+      toggle.addEventListener('click', () => setPaused(!userPaused));
       track.addEventListener('keydown', e => {
-        if(e.key === 'ArrowRight'){ e.preventDefault(); go(index() + 1); }
-        if(e.key === 'ArrowLeft'){ e.preventDefault(); go(index() - 1); }
+        if(e.key === 'ArrowRight'){ e.preventDefault(); go(i + 1); setPaused(true); }
+        if(e.key === 'ArrowLeft'){ e.preventDefault(); go(i - 1); setPaused(true); }
       });
-      let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
+      ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, () => { if(!userPaused) setPaused(true); }, { passive: true }));
+      let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const k = index(); if(k !== i) show(k); }, 90); }, { passive: true });
+      car.addEventListener('mouseenter', () => { hover = true; play(); });
+      car.addEventListener('mouseleave', () => { hover = false; play(); });
+      car.addEventListener('focusin', () => { focus = true; play(); });
+      car.addEventListener('focusout', () => { focus = false; play(); });
+      document.addEventListener('visibilitychange', play);
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; play(); }, { threshold: .5 }).observe(car);
+      setPaused(userPaused);
+    });
+
+    // project list on the landing page: sideways scroll with buttons and a progress bar
+    qsa('[data-hlist]').forEach(list => {
+      const sec = list.closest('section'), btns = sec.querySelectorAll('[data-hlist-nav] button'), bar = sec.querySelector('.hl-bar i');
+      const step = () => { const c = list.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0); };
+      const sync = () => {
+        const max = list.scrollWidth - list.clientWidth;
+        if(bar) bar.style.transform = 'scaleX(' + Math.min(1, (list.scrollLeft + list.clientWidth) / list.scrollWidth) + ')';
+        if(btns.length){ btns[0].disabled = list.scrollLeft < 4; btns[1].disabled = list.scrollLeft > max - 4; }
+        sec.classList.toggle('hl-fits', max < 4);
+      };
+      btns.forEach(b => b.addEventListener('click', () => list.scrollBy({ left: (+b.dataset.dir) * step() })));
+      list.addEventListener('keydown', e => {
+        if(e.target !== list) return;
+        if(e.key === 'ArrowRight'){ e.preventDefault(); list.scrollBy({ left: step() }); }
+        if(e.key === 'ArrowLeft'){ e.preventDefault(); list.scrollBy({ left: -step() }); }
+      });
+      list.addEventListener('scroll', sync, { passive: true });
+      addEventListener('resize', sync);
+      [...list.children].forEach(c => c.addEventListener('transitionend', () => { if(c.classList.contains('in')) c.classList.add('settled'); }));
       sync();
     });
 
