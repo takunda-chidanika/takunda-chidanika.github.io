@@ -1,6 +1,6 @@
 // Saves a copy of the site so pages still open when the network is down.
 // Written by build.js from sw.template.js - edit the template, not sw.js.
-const VERSION = '2c6c38ab30';
+const VERSION = '33cedbd597';
 const CACHE = 'site-' + VERSION;
 const PAGES = ["index.html","project-school-management-system.html","project-loan-management-system.html","project-ai-customer-support.html","offline.html"];
 const FILES = ["assets/site.css","assets/celebrate.js","assets/takunda.jpg","assets/projects/ai-customer-support/c4-context.gif","assets/projects/ai-customer-support/dashboard.webp","assets/projects/ai-customer-support/knowledge-base.webp","assets/projects/ai-customer-support/ticket.webp"];
