@@ -391,3 +391,7 @@ html.pre #work .pcard.reveal:not(.in){opacity:0;transform:translateX(60px)}
 @media(max-width:700px){.hl-nav{display:none}}
 @media(prefers-reduced-motion:reduce){html.pre #work .pcard.reveal:not(.in){opacity:1;transform:none}#work .pgrid{scroll-behavior:auto}.pthumb img,.pcard:hover .pthumb img{transition:none;transform:none}}
 .hl-fits .hl-nav,.hl-fits .hl-bar{display:none}
+/* project header actions: GitHub and copy link side by side */
+.page-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill-accent{background:var(--accent);border-color:var(--accent);color:var(--dark);font-weight:600}
+.pill-accent:hover{background:#fff;border-color:#fff;color:var(--dark)}
