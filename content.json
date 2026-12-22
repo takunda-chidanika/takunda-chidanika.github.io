@@ -305,15 +305,7 @@
           "Everyone gets their own view. The head sees enrolment, attendance and fees. Teachers take attendance, enter marks and share materials. The bursar handles invoices, payments and arrears. Parents follow their child's attendance, results and fee balance.",
           "Marks go in once. Report cards are generated from them, then reviewed and approved by the head.",
           "I built it as a freelance project, and it is in daily use at schools today."
-        ],
-        "diagram": {
-          "src": "assets/projects/school-management-system/c4-context.webp",
-          "w": 1400,
-          "h": 971,
-          "alt": "C4 level 1 system context diagram: a school head, teacher, bursar, parent and student use the School Management System, which sends emails through an email service.",
-          "caption": "C4 level 1: who uses the system and what it depends on.",
-          "thumb": "assets/projects/school-management-system/c4-thumb.webp"
-        }
+        ]
       },
       {
         "title": "Loan Management System",
@@ -330,15 +322,7 @@
           "A loan officer captures the client and the application, and the system checks it against the loan product's limits. It then moves through several approval levels before it is approved or rejected.",
           "Approved loans are disbursed with a repayment schedule. Repayments are recorded, overdue loans are flagged, and clients can apply and follow progress through their own portal.",
           "Behind it sits full accounting and portfolio reporting. I built and deployed it end to end as a freelance project."
-        ],
-        "diagram": {
-          "src": "assets/projects/loan-management-system/c4-context.webp",
-          "w": 1400,
-          "h": 949,
-          "alt": "C4 level 1 system context diagram: a loan officer, credit officer, accountant, administrator and client use the Loan Management System, which sends emails through an email service.",
-          "caption": "C4 level 1: who uses the system and what it depends on.",
-          "thumb": "assets/projects/loan-management-system/c4-thumb.webp"
-        }
+        ]
       },
       {
         "title": "AI Customer Support",
@@ -375,8 +359,7 @@
           "w": 1080,
           "h": 1096,
           "alt": "C4 level 1 system context diagram: customers, an admin and a support colleague use the AI Customer Support system, which depends on Twilio, Gmail and an AI provider.",
-          "caption": "C4 level 1: who uses the system and what it depends on.",
-          "thumb": "assets/projects/ai-customer-support/c4-thumb.webp"
+          "caption": "C4 level 1: who uses the system and what it depends on."
         },
         "shots": [
           {
