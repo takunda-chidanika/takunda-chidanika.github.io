@@ -75,6 +75,7 @@
         <ul>
           <li><a href="project-school-management-system.html"><span class="ml-t">School Management System</span><span class="ml-d">Runs a school's attendance, marks, report cards and fees in one place.</span></a></li>
           <li><a href="project-loan-management-system.html"><span class="ml-t">Loan Management System</span><span class="ml-d">Runs the whole lending cycle, from application to repayment.</span></a></li>
+          <li><a href="project-ai-customer-support.html"><span class="ml-t">AI Customer Support</span><span class="ml-d">Answers customer emails and WhatsApp chats, and hands the rest to a person.</span></a></li>
           <li><a href="index.html#work"><span class="ml-t">All projects</span><span class="ml-d">Every problem solved</span></a></li>
         </ul>
       </div>
@@ -132,9 +133,9 @@
         <div class="pfact"><div class="pfl mono">Tags</div><div class="ptags"><span class="ptag mono">Freelance</span><span class="ptag mono">Fintech</span><span class="ptag mono">Lending</span></div></div>
       </aside>
     </div>
-    <a class="pnext reveal" href="project-school-management-system.html">
+    <a class="pnext reveal" href="project-ai-customer-support.html">
       <span class="pfl mono">Next project</span>
-      <span class="pnext-t">School Management System <span class="arr" aria-hidden="true">→</span></span>
+      <span class="pnext-t">AI Customer Support <span class="arr" aria-hidden="true">→</span></span>
     </a>
   </section>
 <!-- /BUILD:projectbody -->
@@ -261,6 +262,22 @@
       const cio = new IntersectionObserver(es => { if(es[0].isIntersecting){ cio.disconnect(); run(); } }, {threshold:0.45});
       cio.observe(card);
     }
+
+    // image carousels
+    qsa('[data-carousel]').forEach(car => {
+      const track = car.querySelector('.car-track'), n = track.children.length;
+      const cur = car.querySelector('[data-cur]'), btns = car.querySelectorAll('.car-btn');
+      const index = () => Math.round(track.scrollLeft / (track.scrollWidth / n));
+      const sync = () => { const i = index(); cur.textContent = i + 1; btns[0].disabled = i === 0; btns[1].disabled = i === n - 1; };
+      const go = i => track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (track.scrollWidth / n) });
+      btns.forEach(b => b.addEventListener('click', () => go(index() + (+b.dataset.dir))));
+      track.addEventListener('keydown', e => {
+        if(e.key === 'ArrowRight'){ e.preventDefault(); go(index() + 1); }
+        if(e.key === 'ArrowLeft'){ e.preventDefault(); go(index() - 1); }
+      });
+      let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
+      sync();
+    });
 
     // copy link buttons
     qsa('[data-copy]').forEach(btn => {

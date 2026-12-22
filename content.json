@@ -323,6 +323,67 @@
           "Approved loans are disbursed with a repayment schedule. Repayments are recorded, overdue loans are flagged, and clients can apply and follow progress through their own portal.",
           "Behind it sits full accounting and portfolio reporting. I built and deployed it end to end as a freelance project."
         ]
+      },
+      {
+        "title": "AI Customer Support",
+        "summary": "Answers customer emails and WhatsApp chats, and hands the rest to a person.",
+        "tags": [
+          "AI",
+          "Evals",
+          "Customer support"
+        ],
+        "slug": "ai-customer-support",
+        "type": "Personal project",
+        "body": [
+          "Support teams answer the same questions every day. I built an AI agent that answers customer emails and WhatsApp chats from a knowledge base, and hands everything else to a person.",
+          "Each message is classified, answered or escalated, and checked for safety before it is sent. The team gets a dashboard for tickets, service levels and the knowledge base.",
+          "<strong>What I learned: evals.</strong> I kept a set of 34 real-style test emails with the right answer for each. Every change to a prompt or model is run against them, checking the topic, the action taken, that the reply is safe, and that it carries the right fact. Without that, I was guessing whether a change made the agent better or worse."
+        ],
+        "link": {
+          "label": "View the code on GitHub",
+          "href": "https://github.com/takunda-chidanika/ai-customer-support"
+        },
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Pydantic AI",
+          "OpenAI",
+          "PostgreSQL",
+          "Angular",
+          "Docker",
+          "Twilio",
+          "Gmail API"
+        ],
+        "diagram": {
+          "src": "assets/projects/ai-customer-support/c4-context.gif",
+          "w": 1080,
+          "h": 1096,
+          "alt": "C4 level 1 system context diagram: customers, an admin and a support colleague use the AI Customer Support system, which depends on Twilio, Gmail and an AI provider.",
+          "caption": "C4 level 1: who uses the system and what it depends on."
+        },
+        "shots": [
+          {
+            "src": "assets/projects/ai-customer-support/dashboard.webp",
+            "w": 1280,
+            "h": 678,
+            "alt": "Dashboard with key numbers and a ticket volume chart.",
+            "caption": "Dashboard: how the assistant and the team are doing."
+          },
+          {
+            "src": "assets/projects/ai-customer-support/ticket.webp",
+            "w": 1280,
+            "h": 678,
+            "alt": "A demo ticket showing the customer's email, service level timers and the assistant's reply.",
+            "caption": "A ticket: the conversation, service levels and the assistant's reply."
+          },
+          {
+            "src": "assets/projects/ai-customer-support/knowledge-base.webp",
+            "w": 1280,
+            "h": 726,
+            "alt": "Knowledge base page listing the entries the assistant answers from.",
+            "caption": "Knowledge base: what the assistant answers from."
+          }
+        ]
       }
     ],
     "cardLink": "View project",
@@ -331,6 +392,13 @@
     "copy": {
       "label": "Copy link",
       "done": "Link copied"
+    },
+    "labels": {
+      "stack": "Tech stack",
+      "gallery": "Architecture and screens",
+      "prev": "Previous image",
+      "next": "Next image",
+      "open": "Open full size"
     }
   },
   "menu": {

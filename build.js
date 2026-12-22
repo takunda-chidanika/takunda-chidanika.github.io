@@ -282,6 +282,25 @@ ${p.items.map((it, i) => pcard(it, i + 1)).join('\n')}
   projectbody(d) {
     const p = current, all = d.projects.items;
     const next = all[(all.indexOf(p) + 1) % all.length];
+    const L = d.projects.labels;
+    const slides = [p.diagram, ...(p.shots || [])].filter(Boolean);
+    const media = slides.length ? `
+    <div class="pmedia reveal">
+      <h2 class="pmedia-h mono">${L.gallery}</h2>
+      <div class="car" data-carousel>
+        <div class="car-track" tabindex="0" aria-label="${L.gallery}">
+${slides.map((f, i) => `          <figure class="car-slide${f === p.diagram ? ' car-dark' : ''}">
+            <a class="car-frame" href="${f.src}" target="_blank" rel="noopener" title="${L.open}"><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></a>
+            <figcaption>${f.caption}</figcaption>
+          </figure>`).join('\n')}
+        </div>
+        <div class="car-nav">
+          <button class="car-btn" type="button" data-dir="-1" aria-label="${L.prev}"><span aria-hidden="true">←</span></button>
+          <span class="car-count mono" aria-live="polite"><b data-cur>1</b> / ${slides.length}</span>
+          <button class="car-btn" type="button" data-dir="1" aria-label="${L.next}"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>` : '';
     return `  <section class="pdetail">
     <div class="pdetail-grid">
       <div class="about-body reveal">
@@ -290,9 +309,10 @@ ${p.body.map(t => `        <p>${t}</p>`).join('\n')}${p.link ? `
       </div>
       <aside class="pfacts reveal">
         <div class="pfact"><div class="pfl mono">Type</div><div>${p.type}</div></div>
-        <div class="pfact"><div class="pfl mono">Tags</div><div class="ptags">${p.tags.map(t => `<span class="ptag mono">${t}</span>`).join('')}</div></div>
+        <div class="pfact"><div class="pfl mono">Tags</div><div class="ptags">${p.tags.map(t => `<span class="ptag mono">${t}</span>`).join('')}</div></div>${p.stack ? `
+        <div class="pfact"><div class="pfl mono">${L.stack}</div><div class="ptags">${p.stack.map(t => `<span class="ptag mono">${t}</span>`).join('')}</div></div>` : ''}
       </aside>
-    </div>
+    </div>${media}
     <a class="pnext reveal" href="${projectFile(next)}">
       <span class="pfl mono">Next project</span>
       <span class="pnext-t">${next.title} <span class="arr" aria-hidden="true">→</span></span>
