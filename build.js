@@ -61,7 +61,7 @@ const sketchBox = i => {
   return `<svg class="sk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sk-fill" d="${one}"/><path d="${one}"/><path d="${two}"/></svg>`;
 };
 const sketchArrow = `
-          <li class="farrow" aria-hidden="true"><svg viewBox="0 0 60 24" width="52" height="21"><path d="M3,13 C16,9.5 36,15.5 55,11.5"/><path d="M4,11.5 C18,14 38,10 54,12.5"/><path d="M45,4.5 L56,12 L46,19.5"/></svg></li>
+          <li class="farrow" aria-hidden="true"><svg viewBox="0 0 60 24" width="52" height="21"><path pathLength="1" d="M3,13 C16,9.5 36,15.5 55,11.5"/><path pathLength="1" d="M4,11.5 C18,14 38,10 54,12.5"/><path pathLength="1" d="M45,4.5 L56,12 L46,19.5"/></svg></li>
 `;
 
 // huge faint word that sits behind a section
@@ -190,7 +190,7 @@ ${h.trust.map(t => `          <span><span class="tick">✓</span> ${t}</span>`).
     <div class="about-grid">
       <div class="about-body reveal">${a.photo ? `
         <div class="me">
-          <img src="${a.photo.src}" alt="${a.photo.alt}" width="112" height="112" loading="lazy" decoding="async">
+          <span class="ph"><img src="${a.photo.src}" alt="${a.photo.alt}" width="112" height="112" loading="lazy" decoding="async"></span>
           <div><div class="me-n">${a.photo.name}</div><div class="me-r">${a.photo.role}</div></div>
         </div>` : ''}
 ${paras(a.paragraphs)}
@@ -200,7 +200,8 @@ ${a.code ? codeCard(a.code) : ''}
     <div class="story reveal">
       <h3 class="story-h">${a.stepsHeading}</h3>
       <ol class="flow">
-${a.steps.map((s, i) => `          <li class="fstep${i === a.steps.length - 1 ? ' fstep-end' : ''}">${sketchBox(i)}<div class="sn">${i + 1}.</div><h4>${s.h}</h4><p>${s.p}</p></li>`).join(sketchArrow)}
+${a.steps.map((s, i) => `${i ? sketchArrow.replace('<li class="farrow"', `<li class="farrow" style="--i:${i - 1}"`) : ''}
+          <li class="fstep${i === a.steps.length - 1 ? ' fstep-end' : ''}" style="--i:${i}">${sketchBox(i)}<div class="sn">${i + 1}.</div><h4>${s.h}</h4><p>${s.p}</p></li>`).join('')}
       </ol>
     </div>` : ''}${a.closing && a.closing.length ? `
     <div class="about-body reveal" style="margin-top:48px">
@@ -305,7 +306,7 @@ ${p.link ? `          <a class="pill pill-accent" href="${p.link.href}" target="
       <div class="car"${many ? ' data-carousel' : ''}>
         <div class="car-track"${many ? ` tabindex="0" aria-label="${heading}"` : ''}>
 ${slides.map((f, i) => `          <figure class="car-slide${i ? '' : ' is-active'}${f === p.diagram ? ' car-dark' : ''}">
-            <a class="car-frame" href="${f.src}" target="_blank" rel="noopener" title="${L.open}"><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></a>
+            <a class="car-frame ph" href="${f.src}" target="_blank" rel="noopener" title="${L.open}"><img src="${f.src}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></a>
             <figcaption>${f.caption}</figcaption>
           </figure>`).join('\n')}
         </div>${many ? `
@@ -436,6 +437,23 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'),
   urls.map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n') +
   `\n</urlset>\n`);
 console.log(`sitemap.xml written (${urls.length} pages).`);
+
+// service worker: saves the site in the visitor's browser so it works offline.
+// The version changes whenever any saved file changes, which refreshes the copy.
+const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
+  .flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]);
+const pagesToSave = ['index.html', ...data.projects.items.map(projectFile), 'offline.html'];
+const filesToSave = ['assets/site.css', 'assets/celebrate.js', 'assets/takunda.jpg', ...walk('assets/projects')];
+const fontCss = (built.html.match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/) || [])[1].replace(/&amp;/g, '&');
+const version = require('crypto').createHash('sha1')
+  .update([...pagesToSave, ...filesToSave].map(f => fs.readFileSync(path.join(root, f))).reduce((a, b) => Buffer.concat([a, b])))
+  .digest('hex').slice(0, 10);
+fs.writeFileSync(path.join(root, 'sw.js'), fs.readFileSync(path.join(root, 'sw.template.js'), 'utf8')
+  .replace('%%VERSION%%', version)
+  .replace('%%PAGES%%', JSON.stringify(pagesToSave))
+  .replace('%%FILES%%', JSON.stringify(filesToSave))
+  .replace('%%FONTS%%', fontCss));
+console.log(`sw.js written (version ${version}, ${pagesToSave.length + filesToSave.length} files).`);
 
 const missing = Object.keys(sections).filter(s => !used.has(s));
 if (missing.length) {
