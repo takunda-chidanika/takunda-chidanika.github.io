@@ -9,5 +9,7 @@
     "html_handling": "auto-trailing-slash",
     // unknown addresses get the site's own 404.html
     "not_found_handling": "404-page"
-  }
+  },
+  // lets every branch get its own preview address (npx wrangler preview)
+  "previews": {}
 }
