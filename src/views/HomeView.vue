@@ -5,7 +5,7 @@ import ExperienceSection from '@/components/ExperienceSection.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
-import { pageHead } from '@/lib/head'
+import { pageHead, website } from '@/lib/head'
 import person from '@/person.json'
 
 const head = pageHead({
@@ -14,7 +14,7 @@ const head = pageHead({
   ogDescription: 'Software and AI engineer in Harare, Zimbabwe. I turn stubborn business problems into dependable systems.',
   path: '/',
 })
-useHead({ ...head, script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(person) }] })
+useHead({ ...head, script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [website, person] }) }] })
 </script>
 
 <template>

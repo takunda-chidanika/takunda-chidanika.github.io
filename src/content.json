@@ -89,6 +89,10 @@
       "alt": "Takunda Chidanika, software and AI engineer in Harare, Zimbabwe",
       "name": "Takunda Chidanika",
       "role": "Software & AI Engineer · Harare, Zimbabwe"
+    },
+    "more": {
+      "label": "More about Takunda Chidanika",
+      "href": "/about"
     }
   },
   "experience": {
@@ -252,8 +256,8 @@
     "blurb": "Software and AI engineer in Harare, Zimbabwe. I build the systems that help businesses work better.",
     "siteLinks": [
       {
-        "label": "About",
-        "href": "#about"
+        "label": "About Takunda",
+        "href": "/about"
       },
       {
         "label": "Career",
@@ -414,6 +418,11 @@
         "title": "About",
         "links": [
           {
+            "label": "About Takunda",
+            "desc": "The longer story",
+            "href": "/about"
+          },
+          {
             "label": "My story",
             "desc": "Who I am, how I work",
             "href": "#about"
@@ -465,5 +474,87 @@
         "href": "#contact"
       }
     ]
+  },
+  "aboutPage": {
+    "title": "About Takunda Chidanika - Software & AI Engineer, Harare",
+    "description": "About Takunda Chidanika, a software and AI engineer in Harare, Zimbabwe, who leads the development team at Zimnat. Career, education and contact.",
+    "back": "Home",
+    "kicker": "about · software & ai engineer · harare",
+    "h1": "About Takunda Chidanika",
+    "intro": [
+      "I'm Takunda Chidanika, a software and AI engineer based in Harare, Zimbabwe. I build the systems that lenders and insurers run their daily work on, and I lead the development team that builds them at Zimnat.",
+      "My full name is Takunda Jimmy Chidanika, and some people know me as TJ Chidanika. Whichever name brought you here, this page is the longer account of what I do and how I got to it."
+    ],
+    "photo": {
+      "src": "assets/takunda.jpg",
+      "w": 640,
+      "h": 640,
+      "alt": "Takunda Chidanika, software and AI engineer in Harare, Zimbabwe",
+      "caption": "Takunda Chidanika · Harare, Zimbabwe"
+    },
+    "sections": [
+      {
+        "h": "What I do now",
+        "body": [
+          "Since August 2025 I have worked as a Software Engineer at Zimnat, in TENNDAi, the unit for Innovation, AI & Data. I lead the development team there.",
+          "Three pieces of work take up most of our time. The first is an ERP that covers HR, payroll, procurement and claims. The second is a central API gateway, which gives our systems one route to mobile money and payments. The third is a data warehouse that serves the whole group."
+        ]
+      },
+      {
+        "h": "How I got here",
+        "body": [
+          "My first job in software was an internship at CICOSY Zimbabwe, from August 2021 to January 2022. I was a Software Engineer Intern, working on an e-commerce platform built in Django.",
+          "In February 2022 I joined Untu Capital Limited as a Software Engineer, and I stayed until July 2025. There I co-built the credit management system. It connects to Musoni core banking, and to USSD, WhatsApp and SMS. I also co-built an agent app for civil servant loans.",
+          "Both of those jobs started while I was still studying for my degree, so for a while I was learning the theory and the practice side by side.",
+          "In August 2025 I moved to Zimnat, where I am today."
+        ]
+      },
+      {
+        "h": "Education and certification",
+        "body": [
+          "I studied at the Harare Institute of Technology from 2019 to 2023 and graduated with a BTech (Hons) in Software Engineering.",
+          "I have since gone back to the same institute for an MTech in Strategy and Innovation. It runs from 2026 to 2028 and is in progress.",
+          "In between, in June 2025, I earned the Project Management Professional (PMP) certification from the Project Management Institute.",
+          "So the order has been software engineering first, then project management, and now strategy and innovation."
+        ]
+      },
+      {
+        "h": "How I work",
+        "body": [
+          "I start with the problem, not the technology. Before I write any code, I ask questions until I understand what the business actually needs.",
+          "Next we agree on the first thing worth building and on what success will look like. I would rather put a small working version in front of people early and improve it from there.",
+          "After that the work moves in a loop: requirements, plan, build, test, deploy, improve, and round again.",
+          "I use AI where it does a job well, and I leave it out where it does not."
+        ]
+      }
+    ],
+    "contact": {
+      "h": "Get in touch",
+      "body": [
+        "If you are a recruiter, a client or a fellow engineer looking for Takunda Chidanika in Harare, you have found the right person.",
+        "Email is the quickest way to reach me. You can also find me on LinkedIn, and my code is on GitHub."
+      ],
+      "links": [
+        {
+          "label": "Email",
+          "value": "tjchidanika@gmail.com",
+          "href": "mailto:tjchidanika@gmail.com"
+        },
+        {
+          "label": "LinkedIn",
+          "value": "in/takundachidanika",
+          "href": "https://www.linkedin.com/in/takundachidanika/"
+        },
+        {
+          "label": "GitHub",
+          "value": "takunda-chidanika",
+          "href": "https://github.com/takunda-chidanika"
+        }
+      ],
+      "home": {
+        "label": "See my projects on the home page",
+        "href": "/#work"
+      }
+    }
   }
 }

@@ -10,11 +10,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const SITE = 'https://takundachidanika.com/'
 
-// sitemap: the landing page only. Project pages carry "noindex" for now.
+// sitemap: the landing page and the About page. Project pages carry "noindex" for now.
 const today = new Date().toISOString().slice(0, 10)
+const listed = ['', 'about']
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  `  <url>\n    <loc>${SITE}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n</urlset>\n`)
+  listed.map(p => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`).join('') +
+  `</urlset>\n`)
 
 const walk = dir => readdirSync(join(dist, dir), { withFileTypes: true })
   .flatMap(e => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))
