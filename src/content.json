@@ -499,23 +499,31 @@
       {
         "h": "From student to engineer",
         "body": [
-          "In August 2021, while still studying, I joined <strong>CICOSY Zimbabwe</strong> as a software engineering intern. This is where I <strong class=\"key-action\">started getting real-world experience</strong>. Our first project was an e-commerce system, which we built using <strong>Python</strong> and <strong>Django</strong>.",
+          "In August 2021, while still studying, I joined <strong>CICOSY Zimbabwe</strong> as a software engineering intern. This is where I <strong class=\"key-action\">started getting real-world experience</strong>. Our first project was an e-commerce system, which we built using <strong>Python</strong> and <strong>Django</strong>."
+        ]
+      },
+      {
+        "h": "Untu Capital",
+        "body": [
           "In February 2022 I moved to <strong>Untu Capital</strong>, a microfinance lender, where I joined a team of software engineers. This is the team that made me <strong class=\"key-action\">fall in love with Java</strong>, object-oriented programming and <strong>Spring Boot</strong>. It all made more sense now, because of the skills I had gained during my internship.",
           "Together we <strong class=\"key-action\">built its credit management system</strong>. We also <strong class=\"key-action\">automated a number of manual tasks</strong> and <strong class=\"key-action\">built API integrations</strong> with other platforms, including <strong>Musoni</strong> for core banking, the <strong>Financial Clearing Bureau</strong> for credit checks, and <strong>Ndasenda</strong> for payroll deductions. We added <strong>USSD</strong>, <strong>WhatsApp</strong> and <strong>SMS</strong> integrations, so customers could reach us from any phone. A lot of my time went into debugging, too. <strong>This was the Stack Overflow era.</strong>",
-          "I finished my degree in 2023 while working there. I also took an active part in the whole <strong>Agile</strong> process, and it made me want to fully understand project and stakeholder management. That is what led me to the PMP certification, which I <strong class=\"key-action\">earned in June 2025</strong>.",
+          "I finished my degree in 2023 while working there. I also took an active part in the whole <strong>Agile</strong> process, and it made me want to fully understand project and stakeholder management. That is what led me to the PMP certification, which I <strong class=\"key-action\">earned in June 2025</strong>."
+        ]
+      },
+      {
+        "h": "Zimnat",
+        "body": [
           "In August 2025 I joined <strong>Zimnat</strong>, where I lead a development team. Our job is not just to write software. It is to <strong class=\"key-action\">change how the business works</strong>.",
           "My journey here started with a <strong>Human Resource Management System</strong>. Later we moved on to something bigger and more complex: an <strong>Enterprise Resource Planning (ERP)</strong> platform that <strong class=\"key-action\">connects all the departments of the business</strong> and brings their automation into one place.",
           "This is where the digital transformation strategy becomes real work. We sit with each department, understand how the work is done today, improve the process, and then build the system around it. We measure a project by <strong class=\"key-action\">the value it delivers to the people who use it</strong>, not by the number of features.",
           "It takes everything I have learnt about project and stakeholder management, because <strong class=\"key-action\">transformation is about people first and technology second</strong>.",
-          "Through <strong>TENDDAi</strong> (Technology Enabled Data Driven and Artificial Intelligence), we also <strong class=\"key-action\">help other companies transform their business with technology</strong>.",
-          "I have also built a loan management system and a school management system as a freelancer."
+          "Through <strong>TENDDAi</strong> (Technology Enabled Data Driven and Artificial Intelligence), we also <strong class=\"key-action\">help other companies transform their business with technology</strong>."
         ]
       },
       {
-        "h": "Where I am now",
+        "h": "Freelance work",
         "body": [
-          "The boy who had limited time in the computer lab now leads a team that builds software for a living.",
-          "I'm studying for an MTech in Strategy and Innovation, because good software starts with understanding the business. I <strong class=\"key-action\">fix the process first, then build the system</strong>."
+          "I have also built a loan management system and a school management system as a freelancer."
         ]
       },
       {
