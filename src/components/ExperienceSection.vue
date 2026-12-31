@@ -2,6 +2,7 @@
 import { content } from '@/content'
 import GhostWord from './GhostWord.vue'
 import SectionHeading from './SectionHeading.vue'
+import SmartLink from './SmartLink.vue'
 
 defineProps<{ index: number }>()
 const e = content.experience
@@ -21,5 +22,6 @@ const e = content.experience
         </div>
       </li>
     </ol>
+    <SmartLink class="more-link" :href="e.more.href">{{ e.more.label }} <span class="arr" aria-hidden="true">→</span></SmartLink>
   </section>
 </template>

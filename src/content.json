@@ -101,30 +101,28 @@
     "items": [
       {
         "when": "Aug 2025 - <span class=\"now\">Present</span>",
-        "role": "Software Engineer",
-        "org": "Zimnat - TENDDAi (Technology Enabled Data Driven and Artificial Intelligence)",
-        "desc": "I lead the development team in Zimnat's innovation, AI and data unit. We design, build and ship for the group and its clients, with AI where it counts: an ERP for HR, payroll, procurement and claims, a central API gateway linking our systems to mobile money and payments, and a group-wide data warehouse."
+        "role": "Software Engineer, Team Lead",
+        "org": "Zimnat - TENDDAi (Innovation, AI & Data)",
+        "desc": "I lead a development team that uses technology to <strong class=\"key-action\">change how the business works</strong>. We started with a <strong>Human Resource Management System</strong> and moved on to an <strong>ERP</strong> that connects all the departments and brings their automation into one place. We also built a central <strong>API gateway</strong> for mobile money and payments, and a group-wide <strong>data warehouse</strong>. Through TENDDAi, we help other companies transform too."
       },
       {
         "when": "Feb 2022 - Jul 2025",
         "role": "Software Engineer",
         "org": "Untu Capital Limited - Harare",
-        "desc": "I helped take a microfinance lender from paper and spreadsheets to digital. I co-built its credit management system, which connects to Musoni core banking, USSD, WhatsApp and SMS, plus an agent app for civil servant loans that took the paperwork out of applying."
+        "desc": "Our team helped <strong class=\"key-action\">take a microfinance lender from paper and spreadsheets to digital</strong>. We built its credit management system in <strong>Java</strong> and <strong>Spring Boot</strong>, automated manual tasks, and built API integrations with <strong>Musoni</strong>, the <strong>Financial Clearing Bureau</strong>, <strong>Ndasenda</strong>, <strong>USSD</strong>, <strong>WhatsApp</strong> and <strong>SMS</strong>."
       },
       {
         "when": "Aug 2021 - Jan 2022",
         "role": "Software Engineer Intern",
         "org": "CICOSY Zimbabwe - Harare",
-        "desc": "Where I started. I joined a team building an e-commerce platform in Django and learned how real client projects get delivered."
-      },
-      {
-        "when": "2019 - 2023",
-        "role": "BTech (Hons) Software Engineering",
-        "org": "Harare Institute of Technology",
-        "desc": "Four years learning to design and build software. The foundation for everything since."
+        "desc": "Where I <strong class=\"key-action\">started getting real-world experience</strong>. I joined a team building an e-commerce system in <strong>Python</strong> and <strong>Django</strong>, and learnt how real client projects get delivered."
       }
     ],
-    "ghost": "LEAD"
+    "ghost": "LEAD",
+    "more": {
+      "label": "Read my full story",
+      "href": "/about"
+    }
   },
   "skills": {
     "label": "skills, education & certification",
