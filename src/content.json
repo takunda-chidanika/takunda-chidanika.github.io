@@ -476,14 +476,17 @@
     ]
   },
   "aboutPage": {
-    "title": "About Takunda Chidanika - Software & AI Engineer, Harare",
-    "description": "About Takunda Chidanika, a software and AI engineer in Harare, Zimbabwe, who leads the development team at Zimnat. Career, education and contact.",
+    "title": "Takunda Chidanika - Engineer by craft. Problem solver by habit.",
+    "description": "My name is Takunda Chidanika. I lead a development team at Zimnat. Our job is not just to write software. It is to change how the business works.",
     "back": "Home",
     "kicker": "about · software & ai engineer · harare",
-    "h1": "About Takunda Chidanika",
+    "h1": "Engineer by craft. <em>Problem solver by habit.</em>",
     "intro": [
-      "I'm Takunda Chidanika, a software and AI engineer based in Harare, Zimbabwe. I build the systems that lenders and insurers run their daily work on, and I lead the development team that builds them at Zimnat.",
-      "My full name is Takunda Jimmy Chidanika, and some people know me as TJ Chidanika. Whichever name brought you here, this page is the longer account of what I do and how I got to it."
+      "My name is Takunda Chidanika. <strong class=\"key-action\">My passion for software engineering began in 2014</strong>, when I was in Form 2.",
+      "I was in the computer science class at my high school, where we learnt how to use a computer and the basics of how one works. Our time in the lab was very limited, but it was fun.",
+      "I wanted to carry on with computers at A level. Unfortunately, the school that was my parents' first choice did not offer computer science that year.",
+      "I got my first laptop in Form 5. I mainly used it to watch movies and play video games.",
+      "I only heard about programming languages in my first year at university. My first one was <strong>C</strong>. Before that, I did not understand anything about programming. At the Harare Institute of Technology <strong class=\"key-action\">I learnt the fundamentals</strong>, and that is where my software engineering journey really began."
     ],
     "photo": {
       "src": "assets/takunda.jpg",
@@ -494,49 +497,45 @@
     },
     "sections": [
       {
-        "h": "What I do now",
+        "h": "From student to engineer",
         "body": [
-          "Since August 2025 I have worked as a Software Engineer at Zimnat, in TENNDAi, the unit for Innovation, AI & Data. I lead the development team there.",
-          "Three pieces of work take up most of our time. The first is an ERP that covers HR, payroll, procurement and claims. The second is a central API gateway, which gives our systems one route to mobile money and payments. The third is a data warehouse that serves the whole group."
+          "In August 2021, while still studying, I joined <strong>CICOSY Zimbabwe</strong> as a software engineering intern. This is where I <strong class=\"key-action\">started getting real-world experience</strong>. Our first project was an e-commerce system, which we built using <strong>Python</strong> and <strong>Django</strong>.",
+          "In February 2022 I moved to <strong>Untu Capital</strong>, a microfinance lender, where I joined a team of software engineers. This is the team that made me <strong class=\"key-action\">fall in love with Java</strong>, object-oriented programming and <strong>Spring Boot</strong>. It all made more sense now, because of the skills I had gained during my internship.",
+          "Together we <strong class=\"key-action\">built its credit management system</strong>. We also <strong class=\"key-action\">automated a number of manual tasks</strong> and <strong class=\"key-action\">built API integrations</strong> with other platforms, including <strong>Musoni</strong> for core banking, the <strong>Financial Clearing Bureau</strong> for credit checks, and <strong>Ndasenda</strong> for payroll deductions. We added <strong>USSD</strong>, <strong>WhatsApp</strong> and <strong>SMS</strong> integrations, so customers could reach us from any phone. A lot of my time went into debugging, too. <strong>This was the Stack Overflow era.</strong>",
+          "I finished my degree in 2023 while working there. I also took an active part in the whole <strong>Agile</strong> process, and it made me want to fully understand project and stakeholder management. That is what led me to the PMP certification, which I <strong class=\"key-action\">earned in June 2025</strong>.",
+          "In August 2025 I joined <strong>Zimnat</strong>, where I lead a development team. Our job is not just to write software. It is to <strong class=\"key-action\">change how the business works</strong>.",
+          "My journey here started with a <strong>Human Resource Management System</strong>. Later we moved on to something bigger and more complex: an <strong>Enterprise Resource Planning (ERP)</strong> platform that <strong class=\"key-action\">connects all the departments of the business</strong> and brings their automation into one place.",
+          "This is where the digital transformation strategy becomes real work. We sit with each department, understand how the work is done today, improve the process, and then build the system around it. We measure a project by <strong class=\"key-action\">the value it delivers to the people who use it</strong>, not by the number of features.",
+          "It takes everything I have learnt about project and stakeholder management, because <strong class=\"key-action\">transformation is about people first and technology second</strong>.",
+          "Through <strong>TENDDAi</strong>, we also <strong class=\"key-action\">help other companies transform their business with technology</strong>.",
+          "I have also built a loan management system and a school management system as a freelancer."
         ]
       },
       {
-        "h": "How I got here",
+        "h": "Where I am now",
         "body": [
-          "My first job in software was an internship at CICOSY Zimbabwe, from August 2021 to January 2022. I was a Software Engineer Intern, working on an e-commerce platform built in Django.",
-          "In February 2022 I joined Untu Capital Limited as a Software Engineer, and I stayed until July 2025. There I co-built the credit management system. It connects to Musoni core banking, and to USSD, WhatsApp and SMS. I also co-built an agent app for civil servant loans.",
-          "Both of those jobs started while I was still studying for my degree, so for a while I was learning the theory and the practice side by side.",
-          "In August 2025 I moved to Zimnat, where I am today."
+          "The boy who had limited time in the computer lab now leads a team that builds software for a living.",
+          "I'm studying for an MTech in Strategy and Innovation, because good software starts with understanding the business. I <strong class=\"key-action\">fix the process first, then build the system</strong>."
         ]
       },
       {
-        "h": "Education and certification",
-        "body": [
-          "I studied at the Harare Institute of Technology from 2019 to 2023 and graduated with a BTech (Hons) in Software Engineering.",
-          "I have since gone back to the same institute for an MTech in Strategy and Innovation. It runs from 2026 to 2028 and is in progress.",
-          "In between, in June 2025, I earned the Project Management Professional (PMP) certification from the Project Management Institute.",
-          "So the order has been software engineering first, then project management, and now strategy and innovation."
-        ]
-      },
-      {
-        "h": "How I work",
-        "body": [
-          "I start with the problem, not the technology. Before I write any code, I ask questions until I understand what the business actually needs.",
-          "Next we agree on the first thing worth building and on what success will look like. I would rather put a small working version in front of people early and improve it from there.",
-          "After that the work moves in a loop: requirements, plan, build, test, deploy, improve, and round again.",
-          "I use AI where it does a job well, and I leave it out where it does not."
+        "h": "Education",
+        "body": [],
+        "list": [
+          "<strong>MTech, Strategy and Innovation</strong> - Harare Institute of Technology, 2026 to 2028, in progress",
+          "<strong>PMP</strong> - Project Management Professional, June 2025",
+          "<strong>BTech (Hons), Software Engineering</strong> - Harare Institute of Technology, 2019 to 2023"
         ]
       }
     ],
     "contact": {
-      "h": "Get in touch",
+      "h": "Have a process that should be easier?",
       "body": [
-        "If you are a recruiter, a client or a fellow engineer looking for Takunda Chidanika in Harare, you have found the right person.",
-        "Email is the quickest way to reach me. You can also find me on LinkedIn, and my code is on GitHub."
+        "Let's talk."
       ],
       "links": [
         {
-          "label": "Email",
+          "label": "Email me",
           "value": "tjchidanika@gmail.com",
           "href": "mailto:tjchidanika@gmail.com"
         },
@@ -550,11 +549,7 @@
           "value": "takunda-chidanika",
           "href": "https://github.com/takunda-chidanika"
         }
-      ],
-      "home": {
-        "label": "See my projects on the home page",
-        "href": "/#work"
-      }
+      ]
     }
   }
 }

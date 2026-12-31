@@ -52,7 +52,7 @@ useHead({
           <div>
             <div class="kicker">{{ a.kicker }}</div>
             <h1 v-reveal class="reveal wt" v-html="words(a.h1)"></h1>
-            <p v-for="t in a.intro" :key="t" v-reveal class="lede reveal">{{ t }}</p>
+            <p v-for="t in a.intro" :key="t" v-reveal class="lede reveal" v-html="t"></p>
           </div>
           <figure v-reveal class="ab-photo reveal">
             <FramedImage :src="asset(a.photo.src)" :alt="a.photo.alt" :width="a.photo.w" :height="a.photo.h" eager />
@@ -69,13 +69,16 @@ useHead({
         <div v-for="s in a.sections" :key="s.h" v-reveal class="ab-row reveal">
           <h2>{{ s.h }}</h2>
           <div class="about-body">
-            <p v-for="t in s.body" :key="t">{{ t }}</p>
+            <p v-for="t in s.body" :key="t" v-html="t"></p>
+            <ul v-if="s.list" class="ab-list">
+              <li v-for="t in s.list" :key="t" v-html="t"></li>
+            </ul>
           </div>
         </div>
         <div v-reveal class="ab-row reveal">
           <h2>{{ a.contact.h }}</h2>
           <div class="about-body">
-            <p v-for="t in a.contact.body" :key="t">{{ t }}</p>
+            <p v-for="t in a.contact.body" :key="t" v-html="t"></p>
             <ul class="ab-links">
               <li v-for="l in a.contact.links" :key="l.href">
                 <SmartLink class="ab-link" :href="l.href">
@@ -84,7 +87,6 @@ useHead({
                 </SmartLink>
               </li>
             </ul>
-            <SmartLink class="more-link" :href="a.contact.home.href">{{ a.contact.home.label }} <span class="arr" aria-hidden="true">→</span></SmartLink>
           </div>
         </div>
       </section>
