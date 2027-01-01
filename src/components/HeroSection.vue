@@ -26,7 +26,6 @@ const title = words(h.title)
       <div v-reveal class="hero-visual reveal">
         <div class="hero-loop">
           <LoopDiagram :loop="h.loop" />
-          <span class="hv-badge"><span class="lv"></span>{{ h.badge }}</span>
           <span class="hv-tag">{{ h.tag }}</span>
         </div>
       </div>
