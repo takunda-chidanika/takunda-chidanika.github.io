@@ -477,3 +477,11 @@ html.pre .story:not(.in) .farrow path{stroke-dashoffset:1}
 #experience .more-link{color:var(--on-dark);margin-top:44px}
 @media(max-width:860px){.ab-head{grid-template-columns:1fr;gap:36px}.ab-photo{justify-self:start;width:min(100%,280px)}.ab{padding:56px 0 76px}.ab-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:24px 0 34px}.ab-row>h2{top:73px;z-index:2;background:var(--paper);padding:10px 0}}
 @media(prefers-reduced-motion:reduce){.more-link .arr,.ab-link{transition:none}}
+/* articles */
+.art-by{margin-top:30px;font-size:15px;color:var(--on-dark-soft)}
+.art-by a{color:var(--white);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.art-item{padding:36px 0;border-top:1px solid var(--line)}
+.art-item:first-child{border-top:0;padding-top:0}
+.art-item h2{font-size:clamp(26px,2.7vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.12}
+.art-item h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:7px}
+.art-item p{font-size:17px;line-height:1.65;color:var(--ink-soft);margin-top:14px;max-width:62ch}

@@ -29,3 +29,7 @@ export function java(line: string): string {
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
 export const stripTags = (t: string) => t.replace(/<[^>]*>/g, '')
+
+/** "2027-01-31" as "31 January 2027", the same wherever the reader is. */
+export const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

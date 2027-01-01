@@ -10,19 +10,24 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const SITE = 'https://takundachidanika.com/'
 
-// sitemap: the landing page, the About page and every project
+// sitemap: the landing page, the About page, every project and, once there are any, the articles
 const today = new Date().toISOString().slice(0, 10)
-const { projects } = JSON.parse(readFileSync(join(root, 'src/content.json'), 'utf8'))
-const listed = ['', 'about', ...projects.items.map(p => `project-${p.slug}`)]
+const data = name => JSON.parse(readFileSync(join(root, 'src', name), 'utf8'))
+const articles = data('articles.json').map(a => ({ path: `articles/${a.slug}`, date: a.updated ?? a.published }))
+const listed = [
+  ...['', 'about', ...data('content.json').projects.items.map(p => `project-${p.slug}`)].map(path => ({ path, date: today })),
+  ...(articles.length ? [{ path: 'articles', date: articles.map(a => a.date).sort().at(-1) }, ...articles] : []),
+]
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  listed.map(p => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`).join('') +
+  listed.map(p => `  <url>\n    <loc>${SITE}${p.path}</loc>\n    <lastmod>${p.date}</lastmod>\n  </url>\n`).join('') +
   `</urlset>\n`)
 
 const walk = dir => readdirSync(join(dist, dir), { withFileTypes: true })
   .flatMap(e => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))
 
 const pages = readdirSync(dist).filter(f => f.endsWith('.html') && f !== '404.html')
+  .concat(articles.map(a => `${a.path}.html`))
 const files = walk('assets').filter(f => !f.endsWith('og.jpg'))
 const fonts = (readFileSync(join(dist, 'index.html'), 'utf8').match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/) || [])[1]
   .replace(/&amp;/g, '&')

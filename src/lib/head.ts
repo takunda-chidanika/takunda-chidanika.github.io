@@ -4,7 +4,7 @@ import { SITE } from '@/content'
 interface Preview { url: string; width: number; height: number; alt: string; large?: boolean }
 
 /** The wide share image used by every page that does not bring its own. */
-const sharePicture: Preview = {
+export const sharePicture: Preview = {
   url: SITE + '/assets/og.jpg',
   width: 1200,
   height: 630,
@@ -17,7 +17,7 @@ export function pageHead(o: {
   description: string
   path: string
   ogDescription?: string
-  type?: 'website' | 'profile'
+  type?: 'website' | 'profile' | 'article'
   image?: Preview
 }) {
   const url = SITE + o.path
