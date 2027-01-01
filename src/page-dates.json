@@ -1,0 +1,22 @@
+{
+  "/": {
+    "date": "2027-01-01",
+    "hash": "93a3566c87"
+  },
+  "/about": {
+    "date": "2027-01-01",
+    "hash": "780a1f91fb"
+  },
+  "/project-school-management-system": {
+    "date": "2027-01-01",
+    "hash": "6c352f5219"
+  },
+  "/project-loan-management-system": {
+    "date": "2027-01-01",
+    "hash": "056109e294"
+  },
+  "/project-ai-customer-support": {
+    "date": "2027-01-01",
+    "hash": "49fee618a6"
+  }
+}
