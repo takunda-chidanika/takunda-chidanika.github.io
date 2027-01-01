@@ -9,6 +9,8 @@ export interface Project {
   summary: string
   tags: string[]
   slug: string
+  /** for search results and link previews; not shown on the page */
+  metaDescription: string
   type: string
   body: string[]
   link?: { label: string; href: string }

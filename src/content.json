@@ -297,6 +297,7 @@
           "EdTech"
         ],
         "slug": "school-management-system",
+        "metaDescription": "A school management system built by Takunda Chidanika. It keeps attendance, marks, report cards and fees in one place, and schools use it every day.",
         "type": "Freelance project",
         "body": [
           "Most schools still run on paper registers, spreadsheets and a bursar's ledger. I designed and built this system to put it all in one place.",
@@ -314,6 +315,7 @@
           "Lending"
         ],
         "slug": "loan-management-system",
+        "metaDescription": "A loan management system built by Takunda Chidanika. It runs the whole lending cycle: applications, approvals, disbursement, repayments and reporting.",
         "type": "Freelance project",
         "body": [
           "A lender lives or dies by its loan book. I built this platform to run the whole lending cycle in one system.",
@@ -331,6 +333,7 @@
           "Customer support"
         ],
         "slug": "ai-customer-support",
+        "metaDescription": "An AI customer support agent built by Takunda Chidanika. It answers emails and WhatsApp chats from a knowledge base and hands the rest to a person.",
         "type": "Personal project",
         "body": [
           "Support teams answer the same questions every day. I built an AI agent that answers customer emails and WhatsApp chats from a knowledge base, and hands everything else to a person.",

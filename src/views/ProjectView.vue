@@ -7,8 +7,9 @@ import { useRoute } from 'vue-router'
 import CopyLinkButton from '@/components/CopyLinkButton.vue'
 import ImageCarousel from '@/components/ImageCarousel.vue'
 import { content, projectPath, projects, SITE } from '@/content'
-import { pageHead } from '@/lib/head'
+import { pageHead, website } from '@/lib/head'
 import { stripTags, words } from '@/lib/text'
+import person from '@/person.json'
 import NotFoundView from './NotFoundView.vue'
 
 const route = useRoute()
@@ -27,18 +28,27 @@ const heading = computed(() => (p.value?.shots?.length ? L.gallery : L.architect
 useHead(() => {
   const x = p.value
   if (!x) return {}
-  const title = stripTags(x.title), description = stripTags(x.summary)
+  const title = stripTags(x.title), description = x.metaDescription
   return {
     ...pageHead({ title: `${title} - Takunda Chidanika`, description, path: projectPath(x) }),
     script: [{
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
-        name: title,
-        description,
-        url: SITE + projectPath(x),
-        author: { '@type': 'Person', name: 'Takunda Chidanika', url: SITE + '/' },
+        '@graph': [
+          website,
+          person,
+          {
+            '@type': 'CreativeWork',
+            '@id': SITE + projectPath(x) + '#project',
+            name: title,
+            description,
+            url: SITE + projectPath(x),
+            inLanguage: 'en',
+            isPartOf: { '@id': website['@id'] },
+            author: { '@id': person['@id'] },
+          },
+        ],
       }),
     }],
   }
