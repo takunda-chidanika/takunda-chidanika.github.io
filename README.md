@@ -9,6 +9,7 @@ npm install        # once
 npm run dev        # work on the site at http://localhost:5173
 npm run build      # type-check, pre-render every page into dist/, write sitemap.xml and sw.js
 npm run preview    # serve dist/ at http://127.0.0.1:8765 the way the host does
+npm run indexnow   # after a deploy: tell Bing which pages exist (add -- --dry-run to only look)
 ```
 
 ## Where things are
@@ -18,6 +19,7 @@ npm run preview    # serve dist/ at http://127.0.0.1:8765 the way the host does
 - `src/views/AboutView.vue`: the About page at `/about`. Its text is under `aboutPage` in `content.json`.
 - `src/styles/site.css`: the whole look.
 - `public/assets/`: images.
+- `src/page-dates.json`: when each page's content last changed, used in the sitemap. The build updates it; commit it with your change.
 - `scripts/`: sitemap and offline-copy generation, and the preview server.
 
 ## Hosting
