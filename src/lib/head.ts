@@ -17,7 +17,6 @@ export function pageHead(o: {
   description: string
   path: string
   ogDescription?: string
-  index?: boolean
   type?: 'website' | 'profile'
   image?: Preview
 }) {
@@ -42,7 +41,6 @@ export function pageHead(o: {
       { name: 'twitter:description', content: preview },
       { name: 'twitter:image', content: img.url },
       { name: 'twitter:image:alt', content: img.alt },
-      ...(o.index === false ? [{ name: 'robots', content: 'noindex, follow' }] : []),
     ],
   }
 }

@@ -29,7 +29,7 @@ useHead(() => {
   if (!x) return {}
   const title = stripTags(x.title), description = stripTags(x.summary)
   return {
-    ...pageHead({ title: `${title} - Takunda Chidanika`, description, path: projectPath(x), index: false }),
+    ...pageHead({ title: `${title} - Takunda Chidanika`, description, path: projectPath(x) }),
     script: [{
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
