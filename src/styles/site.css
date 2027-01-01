@@ -474,7 +474,6 @@ html.pre .story:not(.in) .farrow path{stroke-dashoffset:1}
 .more-link .arr{transition:transform .2s}
 .more-link:hover .arr{transform:translateX(4px)}
 .about-body .more-link{margin-top:4px}
-#experience .more-link{color:var(--on-dark);margin-top:44px}
 @media(max-width:860px){.ab-head{grid-template-columns:1fr;gap:36px}.ab-photo{justify-self:start;width:min(100%,280px)}.ab{padding:56px 0 76px}.ab-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:24px 0 34px}.ab-row>h2{top:73px;z-index:2;background:var(--paper);padding:10px 0}}
 @media(prefers-reduced-motion:reduce){.more-link .arr,.ab-link{transition:none}}
 /* articles */

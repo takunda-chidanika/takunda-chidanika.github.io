@@ -117,11 +117,7 @@
         "desc": "Where I <strong class=\"key-action\">started getting real-world experience</strong>. I joined a team building an e-commerce system in <strong>Python</strong> and <strong>Django</strong>, and learnt how real client projects get delivered."
       }
     ],
-    "ghost": "LEAD",
-    "more": {
-      "label": "Read my full story",
-      "href": "/about"
-    }
+    "ghost": "LEAD"
   },
   "skills": {
     "label": "skills, education & certification",
